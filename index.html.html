@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entretien — Malang Faty | Dolph Stats</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B3A6B;
+    --navy-light: #2a5298;
+    --gold: #C9A84C;
+    --gold-light: #e8c97a;
+    --bg: #F4F2EE;
+    --white: #FDFCFA;
+    --text: #1a1a1a;
+    --muted: #7a7060;
+    --border: #DDD8CE;
+    --green: #2d7a4f;
+    --red: #c0392b;
+    --orange: #d4780a;
+    --success-bg: #e8f5ee;
+    --warn-bg: #fef3e2;
+    --danger-bg: #fdf0ee;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--navy);
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 24px rgba(27,58,107,0.3);
+  }
+  .header-left h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    font-size: 22px;
+    letter-spacing: 0.5px;
+  }
+  .header-left span {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 2px;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .score-badge {
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 8px 20px;
+    text-align: center;
+  }
+  .score-badge .score-num {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .score-badge .score-label {
+    color: rgba(255,255,255,0.6);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .verdict-pill {
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.4s;
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* INTRO CARD */
+  .intro-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 36px;
+  }
+  .intro-card h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .intro-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .candidate-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .info-item label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .info-item input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .info-item input:focus { border-color: var(--navy); }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 32px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .section-num {
+    background: var(--navy);
+    color: var(--gold);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+    font-size: 18px;
+  }
+  .section-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    transition: box-shadow 0.2s;
+  }
+  .question-card:hover { box-shadow: 0 4px 20px rgba(27,58,107,0.08); }
+  .question-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .question-text em {
+    font-style: normal;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .question-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    line-height: 1.6;
+    padding: 10px 14px;
+    background: var(--bg);
+    border-radius: 6px;
+    border-left: 3px solid var(--border);
+  }
+  .question-hint strong { color: var(--text); }
+
+  /* RATING */
+  .rating-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .rating-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    width: 80px;
+    flex-shrink: 0;
+  }
+  .stars {
+    display: flex;
+    gap: 6px;
+  }
+  .star {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .star:hover { border-color: var(--gold); transform: scale(1.1); }
+  .star.active { background: var(--gold); border-color: var(--gold); }
+  .star.active-red { background: #e74c3c; border-color: #e74c3c; }
+  .star.active-orange { background: #e67e22; border-color: #e67e22; }
+  .star.active-yellow { background: #f39c12; border-color: #f39c12; }
+  .star.active-lime { background: #27ae60; border-color: #27ae60; }
+  .star.active-green { background: #1e8449; border-color: #1e8449; }
+
+  /* NOTES */
+  .notes-area {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--bg);
+    resize: vertical;
+    min-height: 70px;
+    outline: none;
+    transition: border-color 0.2s;
+    line-height: 1.6;
+  }
+  .notes-area:focus { border-color: var(--navy); background: var(--white); }
+  .notes-area::placeholder { color: #bbb; }
+
+  /* SIGNAL BUTTONS */
+  .signals {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .signal-btn {
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--muted);
+  }
+  .signal-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .signal-btn.positive.active { background: #e8f5ee; border-color: var(--green); color: var(--green); }
+  .signal-btn.negative.active { background: #fdf0ee; border-color: var(--red); color: var(--red); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 32px 0;
+  }
+
+  /* SCORECARD */
+  .scorecard {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-top: 40px;
+  }
+  .scorecard h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+    font-size: 22px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .score-item {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .score-item-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .score-item-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .final-verdict {
+    border-radius: 12px;
+    padding: 24px 28px;
+    text-align: center;
+    transition: all 0.4s;
+  }
+  .final-verdict h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .final-verdict p {
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* AI ANALYSIS */
+  .ai-section {
+    margin-top: 24px;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+  .ai-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 14px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    justify-content: center;
+  }
+  .ai-btn:hover { background: var(--navy-light); transform: translateY(-1px); }
+  .ai-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .ai-output {
+    margin-top: 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text);
+    white-space: pre-wrap;
+    display: none;
+  }
+  .ai-output.visible { display: block; }
+
+  /* PRINT / EXPORT */
+  .action-bar {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .btn-secondary {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--navy);
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--navy); background: var(--bg); }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 2px;
+    margin-top: 12px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  @media (max-width: 600px) {
+    .header { padding: 16px 20px; }
+    .main { padding: 24px 16px 60px; }
+    .candidate-info { grid-template-columns: 1fr; }
+    .score-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>Dolph Stats Consulting</h1>
+    <span>Guide d'entretien — Agent commercial</span>
+  </div>
+  <div class="header-right">
+    <div class="score-badge">
+      <div class="score-num" id="global-score">—</div>
+      <div class="score-label">Score /5</div>
+    </div>
+    <div class="verdict-pill" id="header-verdict" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);">
+      En cours...
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <h2>Entretien de qualification — Poste Agent de développement commercial</h2>
+    <p>Cet outil vous guide à travers les 4 blocs de l'entretien. Notez chaque réponse, capturez les signaux clés, et obtenez un verdict instantané avec une analyse IA optionnelle en fin d'entretien.</p>
+    <div class="candidate-info">
+      <div class="info-item">
+        <label>Candidat</label>
+        <input type="text" id="cand-name" value="Malang Faty" />
+      </div>
+      <div class="info-item">
+        <label>Date</label>
+        <input type="date" id="cand-date" />
+      </div>
+      <div class="info-item">
+        <label>Lieu</label>
+        <input type="text" id="cand-lieu" placeholder="Dakar, bureau..." />
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <div class="progress-bar" style="background:#e0ddd8;height:6px;">
+        <div class="progress-fill" id="progress-fill" style="width:0%;background:var(--navy);"></div>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:6px;" id="progress-text">0 question évaluée sur 13</p>
+    </div>
+  </div>
+
+  <!-- BLOC 1 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">Motivation réelle</div>
+        <div class="section-subtitle">~15 min — Écouter plus que parler. Chercher une vision réaliste, pas de l'enthousiasme vague.</div>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="question-card" id="qcard-q1">
+      <div class="question-text">« Qu'est-ce qui t'a amené à me proposer de t'impliquer dans la prospection ? »</div>
+      <div class="question-hint">
+        <strong>Ce que vous cherchez :</strong> Une réflexion sur ses capacités réelles, pas uniquement sur sa loyauté envers le cabinet. S'il parle uniquement d'envie d'aider — signal faible.
+      </div>
+      <div class="rating-row">
+        <span class="rating-label">Qualité</span>
+        <div class="stars" data-q="q1"></div>
+      </div>
+      <textarea class="notes-area" id="notes-q1" placeholder="Notes sur la réponse..."></textarea>
+      <div class="signals">
+        <button class="signal-btn positive" data-q="q1" data-sig="Vision réaliste du rôle">✓ Vision réaliste</button>
+        <button class="signal-btn positive" data-q="q1" data-sig="Réflexion sur ses compétences">✓ Réflexion compétences</button>
+        <button class="signal-btn negative" data-q="q1" data-sig="Enthousiasme vague seulement">⚠ Enthousiasme vague</button>
+        <button class="signal-btn negative" data-q="q1" data-sig="Motivé uniquement par la loyauté">⚠ Loyauté seule</button>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card" id="qcard-q2">
+      <div class="question-text">« Quand tu imagines ce rôle concrètement, tu vois quoi ? Une journée type, ça ressemble à quoi pour toi ? »</div>
+      <div class="question-hint">
+        <strong>Ce que vous cherchez :</strong> Réalisme de la projection. Un bon signe : il mentionne la gestion du rejet, la relance, le rapport. Un signal faible : il parle de réunions agréables et de networking.
+      </div>
+      <div class="rating-row">
+        <span class="rating-label">Qualité</span>
+        <div class="stars" data-q="q2"></div>
+      </div>
+      <textarea class="notes-area" id="notes-q2" placeholder="Notes sur la réponse..."></textarea>
+      <div class="signals">
+        <button class="signal-btn positive" data-q="q2" data-sig="Mentionne la relance et le rejet">✓ Conscient du rejet</button>
+        <button class="signal-btn positive" data-q="q2" data-sig="Vision terrain précise">✓ Vision terrain précise</button>
+        <button class="signal-btn negative" data-q="q2" data-sig="Vision trop optimiste / irréaliste">⚠ Vision irréaliste</button>
+        <button class="signal-btn negative" data-q="q2" data-sig="Parle surtout de networking agréable">⚠ Networking seulement</button>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-card" id="qcard-q3">
+      <div class="question-text">« Est-ce que tu as déjà essayé de convaincre quelqu'un de travailler avec toi ou avec quelqu'un d'autre dans un contexte professionnel ? Raconte-moi. »</div>
+      <div class="question-hint">
+        <strong>Ce que vous cherchez :</strong> Une expérience concrète de persuasion professionnelle. Pas forcément commerciale — mais il doit avoir un exemple réel, pas théorique.
+      </div>
+      <div class="rating-row">
+        <span class="rating-label">Qualité</span>
+        <div class="stars" data-q="q3"></div>
+      </div>
+      <textarea class="notes-area" id="notes-q3" placeholder="Notes sur la réponse..."></textarea>
+      <div class="signals">
+        <button class="signal-btn positive" data-q="q3" data-sig="Exemple concret et structuré">✓ Exemple concret</button>
+        <button class="signal-btn positive" data-q="q3" data-sig="Parle de ce que l'autre y gagnait">✓ Perspective client</button>
+        <button class="signal-btn negative" data-q="q3" data-sig="Aucun exemple réel disponible">⚠ Pas d'exemple</button>
+        <button class="signal-btn negative" data-q="q3" data-sig="Exemple trop informel / non professionnel">⚠ Exemple trop informel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- BLOC 2 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">Compétences commerciales</div>
+        <div class="section-subtitle">~20 min — Mises en situation. Observer si il parle valeur client ou produit. Ne pas aider.</div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-card" id="qcard-q4">
+      <div class="question-text">« Imagine que tu appelles le responsable d'une ONG locale à Dakar. Il décroche, tu as <em>30 secondes</em>. Qu'est-ce que tu dis ? »</div>
+      <div class="question-hint">
+        <strong>Laissez-le répondre sans l'aider.</strong> Signal fort : il parle de ce que l'ONG y gagne. Signal faible : il parle du cabinet et des services sans lien avec les besoins du prospect.
+      </div>
+      <div class="rating-row">
+        <span class="rating-label">Qualité</span>
+        <div class="stars" data-q="q4"></div>
+      </div>
+      <textarea class="notes-area" id="notes-q4" placeholder="Notez mot pour mot si possible..."></textarea>
+      <div class="signals">
+        <button class="signal-btn positive" data-q="q4" data-sig="Parle valeur pour le prospect dès l'intro">✓ Valeur prospect</button>
+        <button class="signal-btn positive" data-q="q4" data-sig="Demande un RDV clairement">✓ Call to action clair</button>
+        <button class="signal-btn negative" data-q="q4" data-sig="Parle uniquement du cabinet">⚠ Centré cabinet</button>
+        <button class="signal-btn negative" data-q="q4" data-sig="Récite une liste de services">⚠ Liste services</button>
+        <button class="signal-btn negative" data-q="q4" data-sig="Hésite ou bloque sur la mise en situation">⚠ Blocage</button>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-card" id="qcard-q5">
+      <div class="question-text">« Un prospect te dit : <em>"On travaille déjà avec un autre cabinet, on n'a pas besoin de vous."</em> Comment tu réagis ? »</div>
+      <div class="question-hint">
+        <strong>Ce que vous cherchez :</strong> Capacité à rebondir sans agressivité. Le bon réflexe : questionner plutôt que convaincre. Mauvais réflexe : s'excuser ou abandonner immédiatement.
+      </div>
+      <div class="rating-row">
+        <span class="rating-label">Qualité</span>
+        <div class="stars" data-q="q5"></div>
+      </div>
+      <textarea class="notes-area" id="notes-q5" placeholder="Notes sur la réponse..."></textarea>
+      <div class="signals">
+        <button class="signal-btn positive" data-q="q5" data-sig="Pose une question pour creuser">✓ Questionne</button>
+        <button class="signal-btn positive" data-q="q5" data-sig="Propose une complémentarité">✓ Complémentarité</button>
+        <button class="signal-btn negative" data-q="q5" data-sig="S'excuse et abandonne">⚠ Capitule</button>
+        <button class="signal-btn negative" data-q="q5" data-sig="Devient défensif / insistant">⚠ Défensif</button>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-card" id="qcard-q6">
+      <div class="question-text">« Tu fais 10 appels dans la semaine, <em>9 personnes ne rappellent pas</em>. Comment tu gères ça ? »</div>
+      <div class="question-hint">
+        <strong>Ce que vous cherchez :</strong> Résilience face au rejet. Un bon candidat a une stratégie (relance à J+3, changement de canal, suivi systématique). Un signal d'alarme : il dit "je comprendrais qu'ils soient occupés" et passe à autre chose.
+      </div>
+      <div class="rating-row">
+        <span class="rating-label">Qualité</span>
+        <div class="stars" data-q="q6"></div>
+      </div>
+      <textarea class="notes-area" id="notes-q6" placeholder="Notes sur la réponse..."></textarea>
+      <div class="signals">
+        <button class="signal-btn positive" data-q="q6" data-sig="A une stratégie de relance structurée">✓ Stratégie relance</button>
+        <button class="signal-btn positive" data-q="q6" data-sig="Parle de changer d'approche / canal">✓ Adaptatif</button>
+        <button class="signal-btn negative" data-q="q6" data-sig="Abandonne facilement après l'absence de réponse">⚠ Abandonne vite</button>
+        <button class="signal-btn negative" data-q="q6" data-sig="Pas de méthode claire">⚠ Pas de méthode</button>
+      </div>
+    </div>
+
+    <!-- Q7 — TEST TERRAIN -->
+    <div class="question-card" id="qcard-q7" style="border-left:3px solid var(--gold);">
+      <div class="question-text">🎯 <em>TEST TERRAIN :</em> « Cite-moi 3 clients de Dolph Stats et ce qu'on a fait pour eux. »</div>
+      <div class="question-hint">
+        <strong>À poser uniquement si vous lui avez remis le kit de prospection avant l'entretien.</strong> Sinon, reformulez : "Si je te donne les références, tu penses pouvoir les mémoriser et les restituer naturellement ?"
+      </div>
+      <div class="rating-row">
+        <span class="rating-label">Qualité</span>
+        <div class="stars" data-q="q7"></div>
+      </div>
+      <textarea class="notes-area" id="notes-q7" placeholder="Notes..."></textarea>
+      <div class="signals">
+        <button class="signal-btn positive" data-q="q7" data-sig="Restitue les références sans hésitation">✓ Références maîtrisées</button>
+        <button class="signal-btn negative" data-q="q7" data-sig="Hésite ou se trompe sur les références">⚠ Références floues</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- BLOC 3 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">Alignement sur les conditions concrètes</div>
+        <div class="section-subtitle">~15 min — La partie où beaucoup se désistent. Transparence totale sur les conditions.</div>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-card" id="qcard-q8">
+      <div class="question-text">« Je ne peux pas te recruter en interne aujourd'hui. Je propose une mission prestataire : <em>50 000 FCFA fixes + 5% de commission sur les contrats signés</em>. Si tu ramènes un contrat à 1,5M, tu touches 125 000 ce mois-là. Si tu ne ramènes rien, tu touches le fixe uniquement. Est-ce que ça te convient ? »</div>
+      <div class="question-hint">
+        <strong>Ce que vous cherchez :</strong> Une réaction mature. Il peut négocier — c'est sain. Ce qui inquiète : accepter sans aucune question, ou rejeter sans argument.
+      </div>
+      <div class="rating-row">
+        <span class="rating-label">Qualité</span>
+        <div class="stars" data-q="q8"></div>
+      </div>
+      <textarea class="notes-area" id="notes-q8" placeholder="Sa réaction exacte..."></textarea>
+      <div class="signals">
+        <button class="signal-btn positive" data-q="q8" data-sig="Pose des questions sur la structure">✓ Pose des questions</button>
+        <button class="signal-btn positive" data-q="q8" data-sig="Négocie de façon mature">✓ Négocie sainement</button>
+        <button class="signal-btn negative" data-q="q8" data-sig="Accepte tout sans réfléchir">⚠ Oui à tout</button>
+        <button class="signal-btn negative" data-q="q8" data-sig="Réaction négative sans argument">⚠ Refus sans argument</button>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question-card" id="qcard-q9">
+      <div class="question-text">« Tu as combien de temps par semaine que tu peux dédier à ça, sachant que tu as d'autres missions ? »</div>
+      <div class="question-hint">
+        <strong>Ce que vous cherchez :</strong> Un engagement réaliste. En dessous de 2 jours/semaine, les objectifs ne sont pas atteignables. S'il dit "tout mon temps" sans avoir d'autres missions, vérifier.
+      </div>
+      <div class="rating-row">
+        <span class="rating-label">Qualité</span>
+        <div class="stars" data-q="q9"></div>
+      </div>
+      <textarea class="notes-area" id="notes-q9" placeholder="Disponibilité réelle déclarée..."></textarea>
+      <div class="signals">
+        <button class="signal-btn positive" data-q="q9" data-sig="2 jours ou plus par semaine">✓ 2j+ par semaine</button>
+        <button class="signal-btn positive" data-q="q9" data-sig="Engagement réaliste et honnête">✓ Réaliste</button>
+        <button class="signal-btn negative" data-q="q9" data-sig="Moins de 2 jours par semaine">⚠ Moins de 2j/sem</button>
+        <button class="signal-btn negative" data-q="q9" data-sig="Vague sur sa disponibilité">⚠ Vague</button>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question-card" id="qcard-q10">
+      <div class="question-text">« Qu'est-ce qu'il te faudrait de ma part pour réussir dans ce rôle ? »</div>
+      <div class="question-hint">
+        <strong>Ce que vous cherchez :</strong> Quelqu'un qui demande des outils concrets (liste de cibles, pitch, carte de visite, débrief régulier). Pas quelqu'un qui dit "rien, je me débrouille" — ça signifie qu'il n'a pas compris le rôle.
+      </div>
+      <div class="rating-row">
+        <span class="rating-label">Qualité</span>
+        <div class="stars" data-q="q10"></div>
+      </div>
+      <textarea class="notes-area" id="notes-q10" placeholder="Ce qu'il demande concrètement..."></textarea>
+      <div class="signals">
+        <button class="signal-btn positive" data-q="q10" data-sig="Demande des outils concrets">✓ Demande outils</button>
+        <button class="signal-btn positive" data-q="q10" data-sig="Mentionne le suivi régulier">✓ Veut du suivi</button>
+        <button class="signal-btn negative" data-q="q10" data-sig="Dit qu'il n'a besoin de rien">⚠ Rien demandé</button>
+        <button class="signal-btn negative" data-q="q10" data-sig="Demandes déraisonnables">⚠ Demandes excessives</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- BLOC 4 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">Question miroir — La plus importante</div>
+        <div class="section-subtitle">~5 min — En toute fin d'entretien. Un bon candidat nomme un frein réel.</div>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="question-card" id="qcard-q11" style="border-left:3px solid var(--navy);">
+      <div class="question-text">« Selon toi, quelles sont tes vraies forces pour ce rôle, et qu'est-ce qui pourrait être un <em>frein</em> ? »</div>
+      <div class="question-hint">
+        <strong>C'est la question la plus révélatrice.</strong> Un bon candidat nomme au moins un frein réel et spécifique. "Je n'ai pas d'expérience commerciale formelle" est une bonne réponse. "Je ne vois pas de frein" est le pire signal possible.
+      </div>
+      <div class="rating-row">
+        <span class="rating-label">Qualité</span>
+        <div class="stars" data-q="q11"></div>
+      </div>
+      <textarea class="notes-area" id="notes-q11" placeholder="Forces citées + freins cités..."></textarea>
+      <div class="signals">
+        <button class="signal-btn positive" data-q="q11" data-sig="Nomme un frein réel et spécifique">✓ Frein réel nommé</button>
+        <button class="signal-btn positive" data-q="q11" data-sig="Forces pertinentes et vérifiables">✓ Forces pertinentes</button>
+        <button class="signal-btn negative" data-q="q11" data-sig="Ne voit aucun frein">⚠ Aucun frein identifié</button>
+        <button class="signal-btn negative" data-q="q11" data-sig="Réponse générique / convenue">⚠ Réponse générique</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- IMPRESSION GLOBALE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">+</div>
+      <div>
+        <div class="section-title">Impression globale</div>
+        <div class="section-subtitle">Deux évaluations subjectives mais importantes.</div>
+      </div>
+    </div>
+
+    <div class="question-card" id="qcard-q12">
+      <div class="question-text">Aisance relationnelle et présence terrain</div>
+      <div class="question-hint">Est-ce que vous l'imaginez frapper à la porte d'un responsable d'ONG et décrocher un RDV ? Confiance naturelle, langage corporel, regard.</div>
+      <div class="rating-row">
+        <span class="rating-label">Qualité</span>
+        <div class="stars" data-q="q12"></div>
+      </div>
+      <textarea class="notes-area" id="notes-q12" placeholder="Impression générale..."></textarea>
+    </div>
+
+    <div class="question-card" id="qcard-q13">
+      <div class="question-text">Niveau d'engagement et de sérieux perçu</div>
+      <div class="question-hint">A-t-il préparé cet entretien ? Pose-t-il des questions pertinentes sur le rôle ? Traduit-il une vraie motivation professionnelle ou de la complaisance ?</div>
+      <div class="rating-row">
+        <span class="rating-label">Qualité</span>
+        <div class="stars" data-q="q13"></div>
+      </div>
+      <textarea class="notes-area" id="notes-q13" placeholder="Impression générale..."></textarea>
+    </div>
+  </div>
+
+  <!-- SCORECARD FINALE -->
+  <div class="scorecard">
+    <h3>Verdict de l'entretien</h3>
+
+    <div class="score-grid">
+      <div class="score-item">
+        <div>
+          <div class="score-item-label">Motivation réelle</div>
+          <div style="font-size:11px;color:var(--muted);">Q1, Q2, Q3</div>
+        </div>
+        <div class="score-item-val" id="bloc1-score">—</div>
+      </div>
+      <div class="score-item">
+        <div>
+          <div class="score-item-label">Compétences commerciales</div>
+          <div style="font-size:11px;color:var(--muted);">Q4, Q5, Q6, Q7</div>
+        </div>
+        <div class="score-item-val" id="bloc2-score">—</div>
+      </div>
+      <div class="score-item">
+        <div>
+          <div class="score-item-label">Alignement conditions</div>
+          <div style="font-size:11px;color:var(--muted);">Q8, Q9, Q10</div>
+        </div>
+        <div class="score-item-val" id="bloc3-score">—</div>
+      </div>
+      <div class="score-item">
+        <div>
+          <div class="score-item-label">Lucidité & Engagement</div>
+          <div style="font-size:11px;color:var(--muted);">Q11, Q12, Q13</div>
+        </div>
+        <div class="score-item-val" id="bloc4-score">—</div>
+      </div>
+    </div>
+
+    <div class="final-verdict" id="final-verdict" style="background:var(--bg);border:1px solid var(--border);">
+      <h4 style="color:var(--muted);">Complétez l'entretien pour voir le verdict</h4>
+      <p style="color:var(--muted);">Évaluez au moins 10 questions pour obtenir une recommandation.</p>
+    </div>
+
+    <!-- SIGNAUX CUMULÉS -->
+    <div style="margin-top:20px;" id="signals-summary" style="display:none;">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:200px;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:8px;font-weight:600;">✓ Signaux positifs</div>
+          <div id="positive-signals" style="font-size:13px;color:var(--text);line-height:1.8;"></div>
+        </div>
+        <div style="flex:1;min-width:200px;">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--red);margin-bottom:8px;font-weight:600;">⚠ Signaux d'alerte</div>
+          <div id="negative-signals" style="font-size:13px;color:var(--text);line-height:1.8;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI ANALYSIS -->
+    <div class="ai-section">
+      <button class="ai-btn" id="ai-btn" onclick="runAIAnalysis()">
+        <span>✦</span>
+        Générer l'analyse IA de l'entretien
+      </button>
+      <div class="ai-output" id="ai-output"></div>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn-secondary" onclick="window.print()">🖨 Imprimer</button>
+      <button class="btn-secondary" onclick="exportNotes()">📋 Copier le résumé</button>
+      <button class="btn-secondary" onclick="resetAll()" style="color:var(--red);">↺ Réinitialiser</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// =====================
+// DATA
+// =====================
+const questions = {
+  q1: { bloc: 1, weight: 1 },
+  q2: { bloc: 1, weight: 1 },
+  q3: { bloc: 1, weight: 1 },
+  q4: { bloc: 2, weight: 1.5 },
+  q5: { bloc: 2, weight: 1.5 },
+  q6: { bloc: 2, weight: 1 },
+  q7: { bloc: 2, weight: 0.5 },
+  q8: { bloc: 3, weight: 1.5 },
+  q9: { bloc: 3, weight: 1 },
+  q10: { bloc: 3, weight: 1 },
+  q11: { bloc: 4, weight: 2 },
+  q12: { bloc: 4, weight: 1 },
+  q13: { bloc: 4, weight: 1 },
+};
+
+const ratings = {};
+const signals = { positive: [], negative: [] };
+
+// =====================
+// STARS INIT
+// =====================
+document.querySelectorAll('.stars').forEach(container => {
+  const q = container.dataset.q;
+  const starColors = ['active-red', 'active-orange', 'active-yellow', 'active-lime', 'active-green'];
+  for (let i = 1; i <= 5; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.dataset.val = i;
+    star.dataset.q = q;
+    star.textContent = '★';
+    star.addEventListener('click', () => setRating(q, i));
+    container.appendChild(star);
+  }
+});
+
+function setRating(q, val) {
+  ratings[q] = val;
+  const container = document.querySelector(`.stars[data-q="${q}"]`);
+  const starColors = ['active-red', 'active-orange', 'active-yellow', 'active-lime', 'active-green'];
+  container.querySelectorAll('.star').forEach((star, idx) => {
+    star.className = 'star';
+    if (idx < val) star.classList.add(starColors[val - 1]);
+  });
+  updateScores();
+  updateProgress();
+}
+
+// =====================
+// SIGNAL BUTTONS
+// =====================
+document.querySelectorAll('.signal-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const isPositive = btn.classList.contains('positive');
+    const sig = btn.dataset.sig;
+    const list = isPositive ? signals.positive : signals.negative;
+    const idx = list.indexOf(sig);
+    if (idx === -1) {
+      list.push(sig);
+      btn.classList.add('active');
+    } else {
+      list.splice(idx, 1);
+      btn.classList.remove('active');
+    }
+    updateSignalsSummary();
+  });
+});
+
+// =====================
+// SCORES
+// =====================
+function getBlocScore(bloc) {
+  const qs = Object.entries(questions).filter(([k, v]) => v.bloc === bloc);
+  const rated = qs.filter(([k]) => ratings[k]);
+  if (rated.length === 0) return null;
+  const totalWeight = rated.reduce((sum, [k, v]) => sum + v.weight, 0);
+  const weightedSum = rated.reduce((sum, [k, v]) => sum + (ratings[k] * v.weight), 0);
+  return (weightedSum / totalWeight).toFixed(1);
+}
+
+function getGlobalScore() {
+  const rated = Object.keys(questions).filter(k => ratings[k]);
+  if (rated.length < 3) return null;
+  const totalWeight = rated.reduce((sum, k) => sum + questions[k].weight, 0);
+  const weightedSum = rated.reduce((sum, k) => sum + (ratings[k] * questions[k].weight), 0);
+  return (weightedSum / totalWeight).toFixed(1);
+}
+
+function updateScores() {
+  [1, 2, 3, 4].forEach(bloc => {
+    const score = getBlocScore(bloc);
+    document.getElementById(`bloc${bloc}-score`).textContent = score ? `${score}/5` : '—';
+  });
+
+  const global = getGlobalScore();
+  const scoreEl = document.getElementById('global-score');
+  const verdictEl = document.getElementById('header-verdict');
+  const finalEl = document.getElementById('final-verdict');
+
+  if (global) {
+    scoreEl.textContent = global;
+    const g = parseFloat(global);
+
+    let verdictData;
+    if (g >= 4.2) {
+      verdictData = {
+        pill: { bg: '#e8f5ee', color: '#1e8449', text: '✓ Recruter' },
+        final: { bg: '#e8f5ee', border: '#2d7a4f', titleColor: '#1e8449', title: '✓ Recommandation : Lancer la mission', text: `Score de ${global}/5 — Profil solide. Les signaux clés sont positifs. Lancez la mission avec le cadre défini : objectifs à 3 mois, fixe + commission, bilan formel en fin de période.` }
+      };
+    } else if (g >= 3.3) {
+      verdictData = {
+        pill: { bg: '#fef3e2', color: '#d4780a', text: '~ Tester avec suivi' },
+        final: { bg: '#fef3e2', border: '#e67e22', titleColor: '#d4780a', title: '~ Recommandation : Mission avec suivi renforcé', text: `Score de ${global}/5 — Profil acceptable mais avec des zones de fragilité. Lancez sur 6 semaines avec un point hebdomadaire obligatoire. Décision de reconduction au bout d'un mois selon les résultats terrain réels.` }
+      };
+    } else if (g >= 2.5) {
+      verdictData = {
+        pill: { bg: '#fff3cd', color: '#856404', text: '⚠ Hésiter' },
+        final: { bg: '#fff3cd', border: '#f39c12', titleColor: '#856404', title: '⚠ Recommandation : Ne pas lancer sans travail préalable', text: `Score de ${global}/5 — Trop de signaux d'alerte pour une mission terrain immédiate. Organisez 2–3 sessions de formation commerciale avant de l'envoyer prospecter. Réévaluez dans 3 semaines.` }
+      };
+    } else {
+      verdictData = {
+        pill: { bg: '#fdf0ee', color: '#c0392b', text: '✗ Ne pas retenir' },
+        final: { bg: '#fdf0ee', border: '#e74c3c', titleColor: '#c0392b', title: '✗ Recommandation : Ne pas retenir pour ce rôle', text: `Score de ${global}/5 — Le profil ne correspond pas aux exigences d'un rôle commercial terrain. Communiquez-lui ce verdict avec clarté et bienveillance. Il reste un bon enquêteur — ne compromettez pas cette relation.` }
+      };
+    }
+
+    verdictEl.style.background = verdictData.pill.bg;
+    verdictEl.style.color = verdictData.pill.color;
+    verdictEl.textContent = verdictData.pill.text;
+    finalEl.style.background = verdictData.final.bg;
+    finalEl.style.border = `1px solid ${verdictData.final.border}`;
+    finalEl.innerHTML = `<h4 style="color:${verdictData.final.titleColor}">${verdictData.final.title}</h4><p>${verdictData.final.text}</p>`;
+  }
+}
+
+function updateProgress() {
+  const rated = Object.keys(questions).filter(k => ratings[k]).length;
+  const total = Object.keys(questions).length;
+  const pct = (rated / total) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${rated} question${rated > 1 ? 's' : ''} évaluée${rated > 1 ? 's' : ''} sur ${total}`;
+}
+
+function updateSignalsSummary() {
+  const posEl = document.getElementById('positive-signals');
+  const negEl = document.getElementById('negative-signals');
+  posEl.innerHTML = signals.positive.length ? signals.positive.map(s => `<div>• ${s}</div>`).join('') : '<div style="color:var(--muted)">Aucun signal positif noté</div>';
+  negEl.innerHTML = signals.negative.length ? signals.negative.map(s => `<div>• ${s}</div>`).join('') : '<div style="color:var(--muted)">Aucun signal d\'alerte noté</div>';
+  document.getElementById('signals-summary').style.display = 'block';
+}
+
+// =====================
+// AI ANALYSIS
+// =====================
+async function runAIAnalysis() {
+  const btn = document.getElementById('ai-btn');
+  const output = document.getElementById('ai-output');
+
+  const rated = Object.keys(questions).filter(k => ratings[k]);
+  if (rated.length < 8) {
+    output.textContent = "Veuillez évaluer au moins 8 questions avant de lancer l'analyse.";
+    output.classList.add('visible');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '✦ Analyse en cours...';
+  output.textContent = '';
+  output.classList.add('visible');
+
+  const notesData = rated.map(q => {
+    const notes = document.getElementById(`notes-${q}`)?.value;
+    return notes ? `Q${q}: ${notes}` : null;
+  }).filter(Boolean).join('\n');
+
+  const positifList = signals.positive.join(', ') || 'Aucun';
+  const negatifList = signals.negative.join(', ') || 'Aucun';
+  const global = getGlobalScore();
+
+  const prompt = `Tu es un expert en recrutement commercial pour cabinets de conseil en Afrique de l'Ouest, avec 30 ans d'expérience. Tu viens d'analyser les données d'un entretien pour le poste d'Agent de développement commercial freelance au sein de Dolph Stats Consulting, un cabinet de data & études de marché basé à Dakar.
+
+Données de l'entretien :
+- Candidat : Malang Faty
+- Score global : ${global}/5
+- Signaux positifs identifiés : ${positifList}
+- Signaux d'alerte identifiés : ${negatifList}
+- Notes d'entretien :
+${notesData}
+
+Rédige une analyse de recrutement professionnelle en 4 parties :
+1. PROFIL SYNTHÉTIQUE (3-4 phrases sur qui est ce candidat commercialement)
+2. POINTS FORTS (les 2-3 atouts les plus solides pour ce rôle terrain)
+3. RISQUES ET ANGLES MORTS (ce qui pourrait faire échouer la mission)
+4. RECOMMANDATION FINALE (claire, actionnable, avec les conditions concrètes si tu recommandes de l'engager)
+
+Ton ton est direct, lucide, sans complaisance. Tu sers les intérêts du cabinet, pas les émotions du recruteur. Maximum 350 mots.`;
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+
+    const data = await response.json();
+    const text = data.content?.find(b => b.type === 'text')?.text || "Erreur lors de la génération.";
+
+    // Stream effect
+    output.textContent = '';
+    let i = 0;
+    const interval = setInterval(() => {
+      if (i < text.length) {
+        output.textContent += text[i];
+        i += 3;
+      } else {
+        output.textContent = text;
+        clearInterval(interval);
+      }
+    }, 10);
+
+  } catch (e) {
+    output.textContent = "Erreur de connexion à l'API. Vérifiez votre connexion internet.";
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = '<span>✦</span> Régénérer l\'analyse';
+}
+
+// =====================
+// EXPORT
+// =====================
+function exportNotes() {
+  const name = document.getElementById('cand-name').value;
+  const date = document.getElementById('cand-date').value;
+  const global = getGlobalScore() || '—';
+
+  let text = `ENTRETIEN — ${name} | ${date}\nScore global : ${global}/5\n\n`;
+  text += `SIGNAUX POSITIFS :\n${signals.positive.map(s => '+ ' + s).join('\n') || 'Aucun'}\n\n`;
+  text += `SIGNAUX D'ALERTE :\n${signals.negative.map(s => '- ' + s).join('\n') || 'Aucun'}\n\n`;
+  text += `NOTES PAR QUESTION :\n`;
+  Object.keys(questions).forEach(q => {
+    const note = document.getElementById(`notes-${q}`)?.value;
+    const rating = ratings[q];
+    if (note || rating) {
+      text += `\n[${q.toUpperCase()}] Note: ${rating || '—'}/5\n${note || ''}\n`;
+    }
+  });
+
+  const aiText = document.getElementById('ai-output')?.textContent;
+  if (aiText && aiText.length > 20) {
+    text += `\nANALYSE IA :\n${aiText}`;
+  }
+
+  navigator.clipboard.writeText(text).then(() => {
+    alert('Résumé copié dans le presse-papier !');
+  });
+}
+
+function resetAll() {
+  if (!confirm('Réinitialiser tout l\'entretien ? Cette action est irréversible.')) return;
+  Object.keys(ratings).forEach(k => delete ratings[k]);
+  signals.positive.length = 0;
+  signals.negative.length = 0;
+  document.querySelectorAll('.star').forEach(s => s.className = 'star');
+  document.querySelectorAll('.notes-area').forEach(t => t.value = '');
+  document.querySelectorAll('.signal-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('global-score').textContent = '—';
+  document.getElementById('header-verdict').style.cssText = 'background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);padding:8px 18px;border-radius:20px;font-size:13px;';
+  document.getElementById('header-verdict').textContent = 'En cours...';
+  document.getElementById('final-verdict').innerHTML = '<h4 style="color:var(--muted)">Complétez l\'entretien pour voir le verdict</h4><p style="color:var(--muted)">Évaluez au moins 10 questions pour obtenir une recommandation.</p>';
+  document.getElementById('final-verdict').style.cssText = 'background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:24px 28px;text-align:center;';
+  document.getElementById('ai-output').textContent = '';
+  document.getElementById('ai-output').classList.remove('visible');
+  [1,2,3,4].forEach(b => document.getElementById(`bloc${b}-score`).textContent = '—');
+  updateProgress();
+  updateSignalsSummary();
+}
+
+// Set today's date
+document.getElementById('cand-date').valueAsDate = new Date();
+</script>
+</body>
+</html>
