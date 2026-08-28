@@ -6,892 +6,849 @@
 <title>Entretien — Malang Faty | Dolph Stats</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #1B3A6B;
-    --navy-light: #2a5298;
-    --gold: #C9A84C;
-    --gold-light: #e8c97a;
-    --bg: #F4F2EE;
-    --white: #FDFCFA;
-    --text: #1a1a1a;
-    --muted: #7a7060;
-    --border: #DDD8CE;
-    --green: #2d7a4f;
-    --red: #c0392b;
-    --orange: #d4780a;
-    --success-bg: #e8f5ee;
-    --warn-bg: #fef3e2;
-    --danger-bg: #fdf0ee;
-  }
+:root {
+  --navy: #1B3A6B; --navy-light: #2a5298; --gold: #C9A84C;
+  --bg: #F4F2EE; --white: #FDFCFA; --text: #1a1a1a;
+  --muted: #7a7060; --border: #DDD8CE;
+  --green: #2d7a4f; --red: #c0392b; --orange: #d4780a;
+  --light: #E8EDF5; --light-gold: #FDF8EE;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+/* NAV TABS */
+.nav-tabs {
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  gap: 4px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 4px 24px rgba(27,58,107,0.3);
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  color: var(--white);
+  font-size: 18px;
+  margin-right: 32px;
+  padding: 20px 0;
+  flex-shrink: 0;
+}
+.nav-brand span { color: var(--gold); font-size: 11px; display: block; letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+.tab-btn {
+  padding: 20px 20px;
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: 'DM Sans', sans-serif;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: rgba(255,255,255,0.8); }
+.tab-btn.active { color: var(--white); border-bottom-color: var(--gold); }
+.tab-badge {
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+  margin-left: 6px;
+}
+.header-score {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.score-badge {
+  background: rgba(201,168,76,0.15);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  padding: 6px 16px;
+  text-align: center;
+}
+.score-badge .sn { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 22px; font-weight: 700; line-height: 1; }
+.score-badge .sl { color: rgba(255,255,255,0.5); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+.verdict-pill { padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; }
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-  }
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; }
+.main { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
 
-  /* HEADER */
-  .header {
-    background: var(--navy);
-    padding: 24px 40px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 4px 24px rgba(27,58,107,0.3);
-  }
-  .header-left h1 {
-    font-family: 'Playfair Display', serif;
-    color: var(--white);
-    font-size: 22px;
-    letter-spacing: 0.5px;
-  }
-  .header-left span {
-    color: var(--gold);
-    font-size: 13px;
-    font-weight: 300;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    display: block;
-    margin-top: 2px;
-  }
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-  }
-  .score-badge {
-    background: rgba(201,168,76,0.15);
-    border: 1px solid var(--gold);
-    border-radius: 12px;
-    padding: 8px 20px;
-    text-align: center;
-  }
-  .score-badge .score-num {
-    font-family: 'Playfair Display', serif;
-    color: var(--gold);
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1;
-  }
-  .score-badge .score-label {
-    color: rgba(255,255,255,0.6);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-  .verdict-pill {
-    padding: 8px 18px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    transition: all 0.4s;
-  }
+/* CARDS */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 16px;
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: 0 4px 20px rgba(27,58,107,0.08); }
+.card-gold { border-left: 4px solid var(--gold); }
+.card-navy { border-left: 3px solid var(--navy); }
 
-  /* MAIN */
-  .main {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 40px 24px 80px;
-  }
+/* SECTION HEADERS */
+.section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.section-num {
+  background: var(--navy); color: var(--gold);
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; flex-shrink: 0;
+}
+.section-title { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 18px; }
+.section-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-  /* INTRO CARD */
-  .intro-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--gold);
-    border-radius: 12px;
-    padding: 28px 32px;
-    margin-bottom: 36px;
-  }
-  .intro-card h2 {
-    font-family: 'Playfair Display', serif;
-    color: var(--navy);
-    font-size: 20px;
-    margin-bottom: 12px;
-  }
-  .intro-card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.7;
-  }
-  .candidate-info {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 20px;
-  }
-  .info-item label {
-    display: block;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--muted);
-    margin-bottom: 4px;
-  }
-  .info-item input {
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 8px 12px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    background: var(--bg);
-    color: var(--text);
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .info-item input:focus { border-color: var(--navy); }
+/* QUESTION */
+.q-text { font-size: 15px; font-weight: 500; color: var(--navy); margin-bottom: 8px; line-height: 1.5; }
+.q-text em { font-style: normal; color: var(--gold); font-weight: 600; }
+.q-hint {
+  font-size: 12px; color: var(--muted); margin-bottom: 14px;
+  padding: 10px 14px; background: var(--bg); border-radius: 6px; border-left: 3px solid var(--border);
+  line-height: 1.6;
+}
+.q-hint strong { color: var(--text); }
 
-  /* SECTION */
-  .section {
-    margin-bottom: 32px;
-  }
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  .section-num {
-    background: var(--navy);
-    color: var(--gold);
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-size: 16px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    color: var(--navy);
-    font-size: 18px;
-  }
-  .section-subtitle {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
+/* STARS */
+.rating-row { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.rating-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; width: 80px; flex-shrink: 0; }
+.stars { display: flex; gap: 6px; }
+.star {
+  width: 30px; height: 30px; border-radius: 6px;
+  border: 2px solid var(--border); background: var(--bg);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 15px; transition: all 0.15s; user-select: none;
+}
+.star:hover { border-color: var(--gold); transform: scale(1.1); }
+.star.r1 { background:#e74c3c; border-color:#e74c3c; }
+.star.r2 { background:#e67e22; border-color:#e67e22; }
+.star.r3 { background:#f39c12; border-color:#f39c12; }
+.star.r4 { background:#27ae60; border-color:#27ae60; }
+.star.r5 { background:#1e8449; border-color:#1e8449; }
 
-  /* QUESTION CARD */
-  .question-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px 28px;
-    margin-bottom: 16px;
-    transition: box-shadow 0.2s;
-  }
-  .question-card:hover { box-shadow: 0 4px 20px rgba(27,58,107,0.08); }
-  .question-text {
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--navy);
-    margin-bottom: 8px;
-    line-height: 1.5;
-  }
-  .question-text em {
-    font-style: normal;
-    color: var(--gold);
-    font-weight: 600;
-  }
-  .question-hint {
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 16px;
-    line-height: 1.6;
-    padding: 10px 14px;
-    background: var(--bg);
-    border-radius: 6px;
-    border-left: 3px solid var(--border);
-  }
-  .question-hint strong { color: var(--text); }
+/* NOTES */
+.notes-area {
+  width: 100%; border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 16px; font-family: 'DM Sans', sans-serif; font-size: 13px;
+  color: var(--text); background: var(--bg); resize: vertical; min-height: 65px;
+  outline: none; transition: border-color 0.2s; line-height: 1.6;
+}
+.notes-area:focus { border-color: var(--navy); background: var(--white); }
+.notes-area::placeholder { color: #bbb; }
 
-  /* RATING */
-  .rating-row {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 12px;
-  }
-  .rating-label {
-    font-size: 12px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    width: 80px;
-    flex-shrink: 0;
-  }
-  .stars {
-    display: flex;
-    gap: 6px;
-  }
-  .star {
-    width: 32px;
-    height: 32px;
-    border-radius: 6px;
-    border: 2px solid var(--border);
-    background: var(--bg);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    transition: all 0.15s;
-    user-select: none;
-  }
-  .star:hover { border-color: var(--gold); transform: scale(1.1); }
-  .star.active { background: var(--gold); border-color: var(--gold); }
-  .star.active-red { background: #e74c3c; border-color: #e74c3c; }
-  .star.active-orange { background: #e67e22; border-color: #e67e22; }
-  .star.active-yellow { background: #f39c12; border-color: #f39c12; }
-  .star.active-lime { background: #27ae60; border-color: #27ae60; }
-  .star.active-green { background: #1e8449; border-color: #1e8449; }
+/* SIGNALS */
+.signals { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.signal-btn {
+  padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border);
+  background: var(--bg); font-size: 12px; cursor: pointer;
+  transition: all 0.15s; font-family: 'DM Sans', sans-serif; color: var(--muted);
+}
+.signal-btn.positive.active { background: #e8f5ee; border-color: var(--green); color: var(--green); }
+.signal-btn.negative.active { background: #fdf0ee; border-color: var(--red); color: var(--red); }
 
-  /* NOTES */
-  .notes-area {
-    width: 100%;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 16px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    color: var(--text);
-    background: var(--bg);
-    resize: vertical;
-    min-height: 70px;
-    outline: none;
-    transition: border-color 0.2s;
-    line-height: 1.6;
-  }
-  .notes-area:focus { border-color: var(--navy); background: var(--white); }
-  .notes-area::placeholder { color: #bbb; }
+/* DIVIDER */
+.divider { height: 1px; background: var(--border); margin: 32px 0; }
 
-  /* SIGNAL BUTTONS */
-  .signals {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 8px;
-  }
-  .signal-btn {
-    padding: 5px 12px;
-    border-radius: 20px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    font-size: 12px;
-    cursor: pointer;
-    transition: all 0.15s;
-    font-family: 'DM Sans', sans-serif;
-    color: var(--muted);
-  }
-  .signal-btn:hover { border-color: var(--navy); color: var(--navy); }
-  .signal-btn.positive.active { background: #e8f5ee; border-color: var(--green); color: var(--green); }
-  .signal-btn.negative.active { background: #fdf0ee; border-color: var(--red); color: var(--red); }
+/* SCORECARD */
+.scorecard { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 32px; margin-top: 40px; }
+.scorecard h3 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 22px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--gold); }
+.score-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
+.score-item { background: var(--bg); border-radius: 10px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; }
+.score-item-val { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--navy); }
+.final-verdict { border-radius: 12px; padding: 24px 28px; text-align: center; transition: all 0.4s; }
+.final-verdict h4 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 8px; }
+.final-verdict p { font-size: 14px; line-height: 1.7; max-width: 500px; margin: 0 auto; }
 
-  /* DIVIDER */
-  .divider {
-    height: 1px;
-    background: var(--border);
-    margin: 32px 0;
-  }
+/* AI */
+.ai-section { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 24px; }
+.ai-btn {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--navy); color: var(--white); border: none;
+  border-radius: 10px; padding: 14px 24px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: all 0.2s; width: 100%; justify-content: center;
+}
+.ai-btn:hover { background: var(--navy-light); transform: translateY(-1px); }
+.ai-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.ai-output {
+  margin-top: 20px; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px 24px; font-size: 14px; line-height: 1.8;
+  white-space: pre-wrap; display: none;
+}
+.ai-output.visible { display: block; }
 
-  /* SCORECARD */
-  .scorecard {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 32px;
-    margin-top: 40px;
-  }
-  .scorecard h3 {
-    font-family: 'Playfair Display', serif;
-    color: var(--navy);
-    font-size: 22px;
-    margin-bottom: 24px;
-    padding-bottom: 16px;
-    border-bottom: 2px solid var(--gold);
-  }
-  .score-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-  .score-item {
-    background: var(--bg);
-    border-radius: 10px;
-    padding: 16px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .score-item-label {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
-  }
-  .score-item-val {
-    font-family: 'Playfair Display', serif;
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--navy);
-  }
-  .final-verdict {
-    border-radius: 12px;
-    padding: 24px 28px;
-    text-align: center;
-    transition: all 0.4s;
-  }
-  .final-verdict h4 {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    margin-bottom: 8px;
-  }
-  .final-verdict p {
-    font-size: 14px;
-    line-height: 1.7;
-    max-width: 500px;
-    margin: 0 auto;
-  }
+/* ACTION BAR */
+.action-bar { display: flex; gap: 12px; margin-top: 24px; }
+.btn-secondary {
+  flex: 1; padding: 12px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--white);
+  font-family: 'DM Sans', sans-serif; font-size: 13px;
+  cursor: pointer; color: var(--navy); font-weight: 500; transition: all 0.15s;
+}
+.btn-secondary:hover { border-color: var(--navy); }
 
-  /* AI ANALYSIS */
-  .ai-section {
-    margin-top: 24px;
-    border-top: 1px solid var(--border);
-    padding-top: 24px;
-  }
-  .ai-btn {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--navy);
-    color: var(--white);
-    border: none;
-    border-radius: 10px;
-    padding: 14px 24px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-    width: 100%;
-    justify-content: center;
-  }
-  .ai-btn:hover { background: var(--navy-light); transform: translateY(-1px); }
-  .ai-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-  .ai-output {
-    margin-top: 20px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px 24px;
-    font-size: 14px;
-    line-height: 1.8;
-    color: var(--text);
-    white-space: pre-wrap;
-    display: none;
-  }
-  .ai-output.visible { display: block; }
+/* PROGRESS */
+.progress-bar { height: 6px; background: #e0ddd8; border-radius: 3px; overflow: hidden; margin-top: 12px; }
+.progress-fill { height: 100%; background: var(--navy); border-radius: 3px; transition: width 0.4s ease; }
 
-  /* PRINT / EXPORT */
-  .action-bar {
-    display: flex;
-    gap: 12px;
-    margin-top: 24px;
-  }
-  .btn-secondary {
-    flex: 1;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    cursor: pointer;
-    color: var(--navy);
-    font-weight: 500;
-    transition: all 0.15s;
-  }
-  .btn-secondary:hover { border-color: var(--navy); background: var(--bg); }
+/* INTRO CARD */
+.intro-card { background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 12px; padding: 28px 32px; margin-bottom: 36px; }
+.intro-card h2 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 20px; margin-bottom: 12px; }
+.intro-card p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.candidate-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.info-item label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 4px; }
+.info-item input { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-family: 'DM Sans', sans-serif; font-size: 14px; background: var(--bg); color: var(--text); outline: none; }
+.info-item input:focus { border-color: var(--navy); }
 
-  /* PROGRESS BAR */
-  .progress-bar {
-    height: 4px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 2px;
-    margin-top: 12px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: var(--gold);
-    border-radius: 2px;
-    transition: width 0.4s ease;
-  }
+/* ===== TEST MODULE ===== */
+.test-container { max-width: 700px; margin: 0 auto; padding: 40px 24px 80px; }
+.test-header-card {
+  background: var(--navy); border-radius: 16px; padding: 36px;
+  text-align: center; margin-bottom: 32px; color: var(--white);
+}
+.test-header-card h2 { font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 8px; }
+.test-header-card p { color: rgba(255,255,255,0.6); font-size: 14px; }
+.test-meta { display: flex; gap: 24px; justify-content: center; margin-top: 20px; }
+.test-meta-item { text-align: center; }
+.test-meta-item .val { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; }
+.test-meta-item .lbl { color: rgba(255,255,255,0.5); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
 
-  @media (max-width: 600px) {
-    .header { padding: 16px 20px; }
-    .main { padding: 24px 16px 60px; }
-    .candidate-info { grid-template-columns: 1fr; }
-    .score-grid { grid-template-columns: 1fr; }
-  }
+.test-progress-bar { height: 6px; background: rgba(255,255,255,0.15); border-radius: 3px; overflow: hidden; margin-top: 24px; }
+.test-progress-fill { height: 100%; background: var(--gold); border-radius: 3px; transition: width 0.4s; }
+
+/* TEST QUESTION */
+.test-question { display: none; }
+.test-question.active { display: block; }
+.test-q-num { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+.test-q-type {
+  display: inline-block; padding: 3px 10px; border-radius: 10px;
+  font-size: 11px; font-weight: 600; margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+.type-qcm { background: #e8f0fe; color: #1a56db; }
+.type-situation { background: #fef3e2; color: #92400e; }
+.test-q-text { font-size: 16px; font-weight: 500; color: var(--navy); line-height: 1.6; margin-bottom: 20px; }
+.test-q-context { font-size: 13px; color: var(--muted); background: var(--bg); padding: 12px 16px; border-radius: 8px; border-left: 3px solid var(--gold); margin-bottom: 20px; line-height: 1.6; }
+
+/* QCM OPTIONS */
+.qcm-options { display: flex; flex-direction: column; gap: 10px; }
+.qcm-opt {
+  padding: 14px 18px; border: 2px solid var(--border); border-radius: 10px;
+  cursor: pointer; font-size: 14px; font-family: 'DM Sans', sans-serif;
+  background: var(--white); color: var(--text); transition: all 0.15s;
+  text-align: left; line-height: 1.5;
+}
+.qcm-opt:hover { border-color: var(--navy); background: var(--light); }
+.qcm-opt.selected { border-color: var(--navy); background: var(--light); font-weight: 500; }
+.qcm-opt.correct { border-color: var(--green); background: #e8f5ee; color: var(--green); }
+.qcm-opt.wrong { border-color: var(--red); background: #fdf0ee; color: var(--red); }
+
+/* TEXTAREA TEST */
+.test-textarea {
+  width: 100%; border: 2px solid var(--border); border-radius: 10px;
+  padding: 16px; font-family: 'DM Sans', sans-serif; font-size: 14px;
+  color: var(--text); background: var(--white); resize: vertical;
+  min-height: 120px; outline: none; transition: border-color 0.2s; line-height: 1.7;
+}
+.test-textarea:focus { border-color: var(--navy); }
+.test-textarea::placeholder { color: #bbb; }
+
+/* FEEDBACK */
+.q-feedback {
+  margin-top: 16px; padding: 14px 18px; border-radius: 10px;
+  font-size: 13px; line-height: 1.7; display: none;
+}
+.q-feedback.show { display: block; }
+.q-feedback.good { background: #e8f5ee; border: 1px solid #2d7a4f; color: #1a4731; }
+.q-feedback.bad { background: #fdf0ee; border: 1px solid var(--red); color: #7b1d1d; }
+.q-feedback.neutral { background: var(--light-gold); border: 1px solid var(--gold); color: #5c3d00; }
+.q-feedback strong { display: block; margin-bottom: 4px; }
+
+/* TEST NAV */
+.test-nav { display: flex; gap: 12px; margin-top: 24px; justify-content: space-between; align-items: center; }
+.btn-primary {
+  padding: 12px 28px; background: var(--navy); color: var(--white);
+  border: none; border-radius: 10px; font-family: 'DM Sans', sans-serif;
+  font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+}
+.btn-primary:hover { background: var(--navy-light); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-outline {
+  padding: 12px 24px; background: var(--white); color: var(--navy);
+  border: 2px solid var(--navy); border-radius: 10px; font-family: 'DM Sans', sans-serif;
+  font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+}
+
+/* TIMER */
+.timer-display {
+  font-family: 'Playfair Display', serif; font-size: 20px; color: var(--navy); font-weight: 700;
+}
+.timer-display.warning { color: var(--orange); }
+.timer-display.danger { color: var(--red); animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+/* TEST RESULT */
+.test-result { display: none; }
+.test-result.show { display: block; }
+.result-hero {
+  background: var(--navy); border-radius: 16px; padding: 40px;
+  text-align: center; margin-bottom: 24px; color: var(--white);
+}
+.result-score-big { font-family: 'Playfair Display', serif; font-size: 72px; font-weight: 700; color: var(--gold); line-height: 1; }
+.result-score-label { color: rgba(255,255,255,0.6); font-size: 14px; margin-top: 8px; }
+.result-verdict { font-size: 18px; font-weight: 600; margin-top: 16px; }
+.result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.result-item { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
+.result-item .rv { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--navy); }
+.result-item .rl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.answer-review { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+.answer-review .ar-q { font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 10px; }
+.answer-review .ar-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; color: var(--muted); }
+.answer-review .ar-val { font-size: 13px; color: var(--text); line-height: 1.6; padding: 10px 14px; background: var(--bg); border-radius: 6px; }
+
+/* CANDIDATE VIEW */
+.candidate-view { max-width: 700px; margin: 0 auto; padding: 40px 24px 80px; }
+.cand-intro { background: var(--white); border-radius: 16px; padding: 40px; text-align: center; margin-bottom: 32px; }
+.cand-intro h2 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 28px; margin-bottom: 12px; }
+.cand-intro p { color: var(--muted); font-size: 15px; line-height: 1.7; max-width: 480px; margin: 0 auto; }
+.start-btn {
+  margin-top: 28px; display: inline-block; padding: 16px 40px;
+  background: var(--navy); color: var(--white); border: none; border-radius: 12px;
+  font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+.start-btn:hover { background: var(--navy-light); transform: translateY(-2px); }
+
+@media(max-width:600px) {
+  .nav-tabs { padding: 0 16px; gap: 2px; }
+  .nav-brand { margin-right: 12px; font-size: 15px; }
+  .tab-btn { padding: 16px 10px; font-size: 12px; }
+  .main, .test-container, .candidate-view { padding: 24px 16px 60px; }
+  .candidate-info { grid-template-columns: 1fr; }
+  .score-grid, .result-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
 
-<div class="header">
-  <div class="header-left">
-    <h1>Dolph Stats Consulting</h1>
-    <span>Guide d'entretien — Agent commercial</span>
+<!-- NAV -->
+<nav class="nav-tabs">
+  <div class="nav-brand">Dolph Stats<span>Recrutement</span></div>
+  <button class="tab-btn active" onclick="showTab('entretien')">📋 Entretien</button>
+  <button class="tab-btn" onclick="showTab('test')">📝 Test candidat <span class="tab-badge">NEW</span></button>
+  <button class="tab-btn" onclick="showTab('resultats')">📊 Résultats</button>
+  <div class="header-score">
+    <div class="score-badge"><div class="sn" id="global-score">—</div><div class="sl">Score /5</div></div>
+    <div class="verdict-pill" id="header-verdict" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.4);font-size:12px;padding:6px 14px;border-radius:20px;">En cours</div>
   </div>
-  <div class="header-right">
-    <div class="score-badge">
-      <div class="score-num" id="global-score">—</div>
-      <div class="score-label">Score /5</div>
-    </div>
-    <div class="verdict-pill" id="header-verdict" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);">
-      En cours...
-    </div>
-  </div>
-</div>
+</nav>
 
+<!-- ═══════════════════════════════════════ -->
+<!-- PAGE ENTRETIEN -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page active" id="page-entretien">
 <div class="main">
 
-  <!-- INTRO -->
   <div class="intro-card">
-    <h2>Entretien de qualification — Poste Agent de développement commercial</h2>
-    <p>Cet outil vous guide à travers les 4 blocs de l'entretien. Notez chaque réponse, capturez les signaux clés, et obtenez un verdict instantané avec une analyse IA optionnelle en fin d'entretien.</p>
+    <h2>Guide d'entretien — Agent de développement commercial</h2>
+    <p>4 blocs structurés. Notez chaque réponse, capturez les signaux, obtenez un verdict instantané.</p>
     <div class="candidate-info">
-      <div class="info-item">
-        <label>Candidat</label>
-        <input type="text" id="cand-name" value="Malang Faty" />
-      </div>
-      <div class="info-item">
-        <label>Date</label>
-        <input type="date" id="cand-date" />
-      </div>
-      <div class="info-item">
-        <label>Lieu</label>
-        <input type="text" id="cand-lieu" placeholder="Dakar, bureau..." />
-      </div>
+      <div class="info-item"><label>Candidat</label><input type="text" id="cand-name" value="Malang Faty"/></div>
+      <div class="info-item"><label>Date</label><input type="date" id="cand-date"/></div>
+      <div class="info-item"><label>Lieu</label><input type="text" id="cand-lieu" placeholder="Dakar, bureau..."/></div>
     </div>
-    <div style="margin-top:12px;">
-      <div class="progress-bar" style="background:#e0ddd8;height:6px;">
-        <div class="progress-fill" id="progress-fill" style="width:0%;background:var(--navy);"></div>
-      </div>
-      <p style="font-size:11px;color:var(--muted);margin-top:6px;" id="progress-text">0 question évaluée sur 13</p>
-    </div>
+    <div class="progress-bar" style="margin-top:16px;"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <p style="font-size:11px;color:var(--muted);margin-top:6px;" id="progress-text">0 question évaluée sur 13</p>
   </div>
 
   <!-- BLOC 1 -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">1</div>
-      <div>
-        <div class="section-title">Motivation réelle</div>
-        <div class="section-subtitle">~15 min — Écouter plus que parler. Chercher une vision réaliste, pas de l'enthousiasme vague.</div>
-      </div>
-    </div>
+  <div class="section-header"><div class="section-num">1</div><div><div class="section-title">Motivation réelle</div><div class="section-sub">~15 min — Écouter plus que parler.</div></div></div>
 
-    <!-- Q1 -->
-    <div class="question-card" id="qcard-q1">
-      <div class="question-text">« Qu'est-ce qui t'a amené à me proposer de t'impliquer dans la prospection ? »</div>
-      <div class="question-hint">
-        <strong>Ce que vous cherchez :</strong> Une réflexion sur ses capacités réelles, pas uniquement sur sa loyauté envers le cabinet. S'il parle uniquement d'envie d'aider — signal faible.
-      </div>
-      <div class="rating-row">
-        <span class="rating-label">Qualité</span>
-        <div class="stars" data-q="q1"></div>
-      </div>
-      <textarea class="notes-area" id="notes-q1" placeholder="Notes sur la réponse..."></textarea>
-      <div class="signals">
-        <button class="signal-btn positive" data-q="q1" data-sig="Vision réaliste du rôle">✓ Vision réaliste</button>
-        <button class="signal-btn positive" data-q="q1" data-sig="Réflexion sur ses compétences">✓ Réflexion compétences</button>
-        <button class="signal-btn negative" data-q="q1" data-sig="Enthousiasme vague seulement">⚠ Enthousiasme vague</button>
-        <button class="signal-btn negative" data-q="q1" data-sig="Motivé uniquement par la loyauté">⚠ Loyauté seule</button>
-      </div>
+  <div class="card" id="qcard-q1">
+    <div class="q-text">« Qu'est-ce qui t'a amené à me proposer de t'impliquer dans la prospection ? »</div>
+    <div class="q-hint"><strong>Ce que vous cherchez :</strong> Réflexion sur ses capacités réelles, pas uniquement sur sa loyauté. Enthousiasme vague = signal faible.</div>
+    <div class="rating-row"><span class="rating-label">Note</span><div class="stars" data-q="q1"></div></div>
+    <textarea class="notes-area" id="notes-q1" placeholder="Notes sur la réponse..."></textarea>
+    <div class="signals">
+      <button class="signal-btn positive" data-q="q1" data-sig="Vision réaliste du rôle">✓ Vision réaliste</button>
+      <button class="signal-btn positive" data-q="q1" data-sig="Réflexion sur ses compétences">✓ Réflexion compétences</button>
+      <button class="signal-btn negative" data-q="q1" data-sig="Enthousiasme vague">⚠ Enthousiasme vague</button>
+      <button class="signal-btn negative" data-q="q1" data-sig="Motivé par la loyauté seule">⚠ Loyauté seule</button>
     </div>
+  </div>
 
-    <!-- Q2 -->
-    <div class="question-card" id="qcard-q2">
-      <div class="question-text">« Quand tu imagines ce rôle concrètement, tu vois quoi ? Une journée type, ça ressemble à quoi pour toi ? »</div>
-      <div class="question-hint">
-        <strong>Ce que vous cherchez :</strong> Réalisme de la projection. Un bon signe : il mentionne la gestion du rejet, la relance, le rapport. Un signal faible : il parle de réunions agréables et de networking.
-      </div>
-      <div class="rating-row">
-        <span class="rating-label">Qualité</span>
-        <div class="stars" data-q="q2"></div>
-      </div>
-      <textarea class="notes-area" id="notes-q2" placeholder="Notes sur la réponse..."></textarea>
-      <div class="signals">
-        <button class="signal-btn positive" data-q="q2" data-sig="Mentionne la relance et le rejet">✓ Conscient du rejet</button>
-        <button class="signal-btn positive" data-q="q2" data-sig="Vision terrain précise">✓ Vision terrain précise</button>
-        <button class="signal-btn negative" data-q="q2" data-sig="Vision trop optimiste / irréaliste">⚠ Vision irréaliste</button>
-        <button class="signal-btn negative" data-q="q2" data-sig="Parle surtout de networking agréable">⚠ Networking seulement</button>
-      </div>
+  <div class="card" id="qcard-q2">
+    <div class="q-text">« Quand tu imagines ce rôle concrètement, une journée type ça ressemble à quoi ? »</div>
+    <div class="q-hint"><strong>Ce que vous cherchez :</strong> Réalisme. Bon signe : il mentionne le rejet, la relance, le rapport. Mauvais : networking agréable uniquement.</div>
+    <div class="rating-row"><span class="rating-label">Note</span><div class="stars" data-q="q2"></div></div>
+    <textarea class="notes-area" id="notes-q2" placeholder="Notes sur la réponse..."></textarea>
+    <div class="signals">
+      <button class="signal-btn positive" data-q="q2" data-sig="Conscient du rejet">✓ Conscient du rejet</button>
+      <button class="signal-btn positive" data-q="q2" data-sig="Vision terrain précise">✓ Vision terrain précise</button>
+      <button class="signal-btn negative" data-q="q2" data-sig="Vision irréaliste">⚠ Vision irréaliste</button>
+      <button class="signal-btn negative" data-q="q2" data-sig="Networking seulement">⚠ Networking seulement</button>
     </div>
+  </div>
 
-    <!-- Q3 -->
-    <div class="question-card" id="qcard-q3">
-      <div class="question-text">« Est-ce que tu as déjà essayé de convaincre quelqu'un de travailler avec toi ou avec quelqu'un d'autre dans un contexte professionnel ? Raconte-moi. »</div>
-      <div class="question-hint">
-        <strong>Ce que vous cherchez :</strong> Une expérience concrète de persuasion professionnelle. Pas forcément commerciale — mais il doit avoir un exemple réel, pas théorique.
-      </div>
-      <div class="rating-row">
-        <span class="rating-label">Qualité</span>
-        <div class="stars" data-q="q3"></div>
-      </div>
-      <textarea class="notes-area" id="notes-q3" placeholder="Notes sur la réponse..."></textarea>
-      <div class="signals">
-        <button class="signal-btn positive" data-q="q3" data-sig="Exemple concret et structuré">✓ Exemple concret</button>
-        <button class="signal-btn positive" data-q="q3" data-sig="Parle de ce que l'autre y gagnait">✓ Perspective client</button>
-        <button class="signal-btn negative" data-q="q3" data-sig="Aucun exemple réel disponible">⚠ Pas d'exemple</button>
-        <button class="signal-btn negative" data-q="q3" data-sig="Exemple trop informel / non professionnel">⚠ Exemple trop informel</button>
-      </div>
+  <div class="card" id="qcard-q3">
+    <div class="q-text">« Tu as déjà convaincu quelqu'un dans un contexte professionnel ? Raconte-moi. »</div>
+    <div class="q-hint"><strong>Ce que vous cherchez :</strong> Exemple concret, pas théorique. Bonus s'il parle de ce que l'autre y gagnait.</div>
+    <div class="rating-row"><span class="rating-label">Note</span><div class="stars" data-q="q3"></div></div>
+    <textarea class="notes-area" id="notes-q3" placeholder="Notes sur la réponse..."></textarea>
+    <div class="signals">
+      <button class="signal-btn positive" data-q="q3" data-sig="Exemple concret et structuré">✓ Exemple concret</button>
+      <button class="signal-btn positive" data-q="q3" data-sig="Parle de la valeur pour l'autre">✓ Perspective client</button>
+      <button class="signal-btn negative" data-q="q3" data-sig="Aucun exemple réel">⚠ Pas d'exemple</button>
+      <button class="signal-btn negative" data-q="q3" data-sig="Exemple trop informel">⚠ Trop informel</button>
     </div>
   </div>
 
   <div class="divider"></div>
 
   <!-- BLOC 2 -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">2</div>
-      <div>
-        <div class="section-title">Compétences commerciales</div>
-        <div class="section-subtitle">~20 min — Mises en situation. Observer si il parle valeur client ou produit. Ne pas aider.</div>
-      </div>
-    </div>
+  <div class="section-header"><div class="section-num">2</div><div><div class="section-title">Compétences commerciales</div><div class="section-sub">~20 min — Mises en situation. Ne pas aider.</div></div></div>
 
-    <!-- Q4 -->
-    <div class="question-card" id="qcard-q4">
-      <div class="question-text">« Imagine que tu appelles le responsable d'une ONG locale à Dakar. Il décroche, tu as <em>30 secondes</em>. Qu'est-ce que tu dis ? »</div>
-      <div class="question-hint">
-        <strong>Laissez-le répondre sans l'aider.</strong> Signal fort : il parle de ce que l'ONG y gagne. Signal faible : il parle du cabinet et des services sans lien avec les besoins du prospect.
-      </div>
-      <div class="rating-row">
-        <span class="rating-label">Qualité</span>
-        <div class="stars" data-q="q4"></div>
-      </div>
-      <textarea class="notes-area" id="notes-q4" placeholder="Notez mot pour mot si possible..."></textarea>
-      <div class="signals">
-        <button class="signal-btn positive" data-q="q4" data-sig="Parle valeur pour le prospect dès l'intro">✓ Valeur prospect</button>
-        <button class="signal-btn positive" data-q="q4" data-sig="Demande un RDV clairement">✓ Call to action clair</button>
-        <button class="signal-btn negative" data-q="q4" data-sig="Parle uniquement du cabinet">⚠ Centré cabinet</button>
-        <button class="signal-btn negative" data-q="q4" data-sig="Récite une liste de services">⚠ Liste services</button>
-        <button class="signal-btn negative" data-q="q4" data-sig="Hésite ou bloque sur la mise en situation">⚠ Blocage</button>
-      </div>
+  <div class="card" id="qcard-q4">
+    <div class="q-text">« Tu appelles un responsable d'ONG à Dakar. Il décroche. Tu as <em>30 secondes</em>. Qu'est-ce que tu dis ? »</div>
+    <div class="q-hint"><strong>Laissez-le répondre sans aider.</strong> Signal fort : parle de ce que l'ONG y gagne. Faible : liste les services.</div>
+    <div class="rating-row"><span class="rating-label">Note</span><div class="stars" data-q="q4"></div></div>
+    <textarea class="notes-area" id="notes-q4" placeholder="Notez mot pour mot si possible..."></textarea>
+    <div class="signals">
+      <button class="signal-btn positive" data-q="q4" data-sig="Parle valeur prospect">✓ Valeur prospect</button>
+      <button class="signal-btn positive" data-q="q4" data-sig="Call to action clair">✓ Call to action</button>
+      <button class="signal-btn negative" data-q="q4" data-sig="Centré cabinet uniquement">⚠ Centré cabinet</button>
+      <button class="signal-btn negative" data-q="q4" data-sig="Bloque sur la mise en situation">⚠ Blocage</button>
     </div>
+  </div>
 
-    <!-- Q5 -->
-    <div class="question-card" id="qcard-q5">
-      <div class="question-text">« Un prospect te dit : <em>"On travaille déjà avec un autre cabinet, on n'a pas besoin de vous."</em> Comment tu réagis ? »</div>
-      <div class="question-hint">
-        <strong>Ce que vous cherchez :</strong> Capacité à rebondir sans agressivité. Le bon réflexe : questionner plutôt que convaincre. Mauvais réflexe : s'excuser ou abandonner immédiatement.
-      </div>
-      <div class="rating-row">
-        <span class="rating-label">Qualité</span>
-        <div class="stars" data-q="q5"></div>
-      </div>
-      <textarea class="notes-area" id="notes-q5" placeholder="Notes sur la réponse..."></textarea>
-      <div class="signals">
-        <button class="signal-btn positive" data-q="q5" data-sig="Pose une question pour creuser">✓ Questionne</button>
-        <button class="signal-btn positive" data-q="q5" data-sig="Propose une complémentarité">✓ Complémentarité</button>
-        <button class="signal-btn negative" data-q="q5" data-sig="S'excuse et abandonne">⚠ Capitule</button>
-        <button class="signal-btn negative" data-q="q5" data-sig="Devient défensif / insistant">⚠ Défensif</button>
-      </div>
+  <div class="card" id="qcard-q5">
+    <div class="q-text">« Objection : <em>"On a déjà un prestataire, on n'a pas besoin de vous."</em> Tu réagis comment ? »</div>
+    <div class="q-hint"><strong>Ce que vous cherchez :</strong> Questionner plutôt que convaincre. Mauvais réflexe : s'excuser ou abandonner.</div>
+    <div class="rating-row"><span class="rating-label">Note</span><div class="stars" data-q="q5"></div></div>
+    <textarea class="notes-area" id="notes-q5" placeholder="Notes sur la réponse..."></textarea>
+    <div class="signals">
+      <button class="signal-btn positive" data-q="q5" data-sig="Pose une question pour creuser">✓ Questionne</button>
+      <button class="signal-btn positive" data-q="q5" data-sig="Propose une complémentarité">✓ Complémentarité</button>
+      <button class="signal-btn negative" data-q="q5" data-sig="Capitule et s'excuse">⚠ Capitule</button>
+      <button class="signal-btn negative" data-q="q5" data-sig="Devient défensif">⚠ Défensif</button>
     </div>
+  </div>
 
-    <!-- Q6 -->
-    <div class="question-card" id="qcard-q6">
-      <div class="question-text">« Tu fais 10 appels dans la semaine, <em>9 personnes ne rappellent pas</em>. Comment tu gères ça ? »</div>
-      <div class="question-hint">
-        <strong>Ce que vous cherchez :</strong> Résilience face au rejet. Un bon candidat a une stratégie (relance à J+3, changement de canal, suivi systématique). Un signal d'alarme : il dit "je comprendrais qu'ils soient occupés" et passe à autre chose.
-      </div>
-      <div class="rating-row">
-        <span class="rating-label">Qualité</span>
-        <div class="stars" data-q="q6"></div>
-      </div>
-      <textarea class="notes-area" id="notes-q6" placeholder="Notes sur la réponse..."></textarea>
-      <div class="signals">
-        <button class="signal-btn positive" data-q="q6" data-sig="A une stratégie de relance structurée">✓ Stratégie relance</button>
-        <button class="signal-btn positive" data-q="q6" data-sig="Parle de changer d'approche / canal">✓ Adaptatif</button>
-        <button class="signal-btn negative" data-q="q6" data-sig="Abandonne facilement après l'absence de réponse">⚠ Abandonne vite</button>
-        <button class="signal-btn negative" data-q="q6" data-sig="Pas de méthode claire">⚠ Pas de méthode</button>
-      </div>
+  <div class="card" id="qcard-q6">
+    <div class="q-text">« 10 appels cette semaine, <em>9 sans réponse</em>. Comment tu gères ça ? »</div>
+    <div class="q-hint"><strong>Ce que vous cherchez :</strong> Stratégie de relance. Signal d'alarme : "je comprendrais qu'ils soient occupés."</div>
+    <div class="rating-row"><span class="rating-label">Note</span><div class="stars" data-q="q6"></div></div>
+    <textarea class="notes-area" id="notes-q6" placeholder="Notes sur la réponse..."></textarea>
+    <div class="signals">
+      <button class="signal-btn positive" data-q="q6" data-sig="Stratégie de relance structurée">✓ Stratégie relance</button>
+      <button class="signal-btn positive" data-q="q6" data-sig="Change de canal / approche">✓ Adaptatif</button>
+      <button class="signal-btn negative" data-q="q6" data-sig="Abandonne facilement">⚠ Abandonne</button>
+      <button class="signal-btn negative" data-q="q6" data-sig="Aucune méthode">⚠ Pas de méthode</button>
     </div>
+  </div>
 
-    <!-- Q7 — TEST TERRAIN -->
-    <div class="question-card" id="qcard-q7" style="border-left:3px solid var(--gold);">
-      <div class="question-text">🎯 <em>TEST TERRAIN :</em> « Cite-moi 3 clients de Dolph Stats et ce qu'on a fait pour eux. »</div>
-      <div class="question-hint">
-        <strong>À poser uniquement si vous lui avez remis le kit de prospection avant l'entretien.</strong> Sinon, reformulez : "Si je te donne les références, tu penses pouvoir les mémoriser et les restituer naturellement ?"
-      </div>
-      <div class="rating-row">
-        <span class="rating-label">Qualité</span>
-        <div class="stars" data-q="q7"></div>
-      </div>
-      <textarea class="notes-area" id="notes-q7" placeholder="Notes..."></textarea>
-      <div class="signals">
-        <button class="signal-btn positive" data-q="q7" data-sig="Restitue les références sans hésitation">✓ Références maîtrisées</button>
-        <button class="signal-btn negative" data-q="q7" data-sig="Hésite ou se trompe sur les références">⚠ Références floues</button>
-      </div>
+  <div class="card card-gold" id="qcard-q7">
+    <div class="q-text">🎯 <em>TEST TERRAIN :</em> « Cite-moi 3 clients de Dolph Stats et ce qu'on a fait pour eux. »</div>
+    <div class="q-hint">À poser si le kit de prospection lui a été remis avant. Sinon : "Penses-tu pouvoir mémoriser et restituer les références naturellement ?"</div>
+    <div class="rating-row"><span class="rating-label">Note</span><div class="stars" data-q="q7"></div></div>
+    <textarea class="notes-area" id="notes-q7" placeholder="Notes..."></textarea>
+    <div class="signals">
+      <button class="signal-btn positive" data-q="q7" data-sig="Références maîtrisées">✓ Références maîtrisées</button>
+      <button class="signal-btn negative" data-q="q7" data-sig="Hésite ou se trompe">⚠ Références floues</button>
     </div>
   </div>
 
   <div class="divider"></div>
 
   <!-- BLOC 3 -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">3</div>
-      <div>
-        <div class="section-title">Alignement sur les conditions concrètes</div>
-        <div class="section-subtitle">~15 min — La partie où beaucoup se désistent. Transparence totale sur les conditions.</div>
-      </div>
-    </div>
+  <div class="section-header"><div class="section-num">3</div><div><div class="section-title">Alignement sur les conditions</div><div class="section-sub">~15 min — Transparence totale sur les conditions.</div></div></div>
 
-    <!-- Q8 -->
-    <div class="question-card" id="qcard-q8">
-      <div class="question-text">« Je ne peux pas te recruter en interne aujourd'hui. Je propose une mission prestataire : <em>50 000 FCFA fixes + 5% de commission sur les contrats signés</em>. Si tu ramènes un contrat à 1,5M, tu touches 125 000 ce mois-là. Si tu ne ramènes rien, tu touches le fixe uniquement. Est-ce que ça te convient ? »</div>
-      <div class="question-hint">
-        <strong>Ce que vous cherchez :</strong> Une réaction mature. Il peut négocier — c'est sain. Ce qui inquiète : accepter sans aucune question, ou rejeter sans argument.
-      </div>
-      <div class="rating-row">
-        <span class="rating-label">Qualité</span>
-        <div class="stars" data-q="q8"></div>
-      </div>
-      <textarea class="notes-area" id="notes-q8" placeholder="Sa réaction exacte..."></textarea>
-      <div class="signals">
-        <button class="signal-btn positive" data-q="q8" data-sig="Pose des questions sur la structure">✓ Pose des questions</button>
-        <button class="signal-btn positive" data-q="q8" data-sig="Négocie de façon mature">✓ Négocie sainement</button>
-        <button class="signal-btn negative" data-q="q8" data-sig="Accepte tout sans réfléchir">⚠ Oui à tout</button>
-        <button class="signal-btn negative" data-q="q8" data-sig="Réaction négative sans argument">⚠ Refus sans argument</button>
-      </div>
+  <div class="card" id="qcard-q8">
+    <div class="q-text">« Mission prestataire : <em>50 000 FCFA fixes + 5% commission</em>. Contrat à 1,5M = 125 000 FCFA ce mois. Rien signé = fixe seul. Ça te convient ? »</div>
+    <div class="q-hint"><strong>Ce que vous cherchez :</strong> Réaction mature. Peut négocier — c'est sain. Inquiétant : tout accepter sans question.</div>
+    <div class="rating-row"><span class="rating-label">Note</span><div class="stars" data-q="q8"></div></div>
+    <textarea class="notes-area" id="notes-q8" placeholder="Sa réaction exacte..."></textarea>
+    <div class="signals">
+      <button class="signal-btn positive" data-q="q8" data-sig="Pose des questions sur la structure">✓ Pose des questions</button>
+      <button class="signal-btn positive" data-q="q8" data-sig="Négocie sainement">✓ Négocie sainement</button>
+      <button class="signal-btn negative" data-q="q8" data-sig="Accepte tout sans réfléchir">⚠ Oui à tout</button>
+      <button class="signal-btn negative" data-q="q8" data-sig="Refus sans argument">⚠ Refus sans argument</button>
     </div>
+  </div>
 
-    <!-- Q9 -->
-    <div class="question-card" id="qcard-q9">
-      <div class="question-text">« Tu as combien de temps par semaine que tu peux dédier à ça, sachant que tu as d'autres missions ? »</div>
-      <div class="question-hint">
-        <strong>Ce que vous cherchez :</strong> Un engagement réaliste. En dessous de 2 jours/semaine, les objectifs ne sont pas atteignables. S'il dit "tout mon temps" sans avoir d'autres missions, vérifier.
-      </div>
-      <div class="rating-row">
-        <span class="rating-label">Qualité</span>
-        <div class="stars" data-q="q9"></div>
-      </div>
-      <textarea class="notes-area" id="notes-q9" placeholder="Disponibilité réelle déclarée..."></textarea>
-      <div class="signals">
-        <button class="signal-btn positive" data-q="q9" data-sig="2 jours ou plus par semaine">✓ 2j+ par semaine</button>
-        <button class="signal-btn positive" data-q="q9" data-sig="Engagement réaliste et honnête">✓ Réaliste</button>
-        <button class="signal-btn negative" data-q="q9" data-sig="Moins de 2 jours par semaine">⚠ Moins de 2j/sem</button>
-        <button class="signal-btn negative" data-q="q9" data-sig="Vague sur sa disponibilité">⚠ Vague</button>
-      </div>
+  <div class="card" id="qcard-q9">
+    <div class="q-text">« Combien de temps par semaine tu peux dédier à ça, avec tes autres activités ? »</div>
+    <div class="q-hint"><strong>Ce que vous cherchez :</strong> Minimum 2 jours/semaine pour que les objectifs soient atteignables.</div>
+    <div class="rating-row"><span class="rating-label">Note</span><div class="stars" data-q="q9"></div></div>
+    <textarea class="notes-area" id="notes-q9" placeholder="Disponibilité réelle déclarée..."></textarea>
+    <div class="signals">
+      <button class="signal-btn positive" data-q="q9" data-sig="2 jours ou plus par semaine">✓ 2j+ par semaine</button>
+      <button class="signal-btn positive" data-q="q9" data-sig="Engagement réaliste">✓ Réaliste</button>
+      <button class="signal-btn negative" data-q="q9" data-sig="Moins de 2 jours par semaine">⚠ Moins de 2j</button>
+      <button class="signal-btn negative" data-q="q9" data-sig="Vague sur sa disponibilité">⚠ Vague</button>
     </div>
+  </div>
 
-    <!-- Q10 -->
-    <div class="question-card" id="qcard-q10">
-      <div class="question-text">« Qu'est-ce qu'il te faudrait de ma part pour réussir dans ce rôle ? »</div>
-      <div class="question-hint">
-        <strong>Ce que vous cherchez :</strong> Quelqu'un qui demande des outils concrets (liste de cibles, pitch, carte de visite, débrief régulier). Pas quelqu'un qui dit "rien, je me débrouille" — ça signifie qu'il n'a pas compris le rôle.
-      </div>
-      <div class="rating-row">
-        <span class="rating-label">Qualité</span>
-        <div class="stars" data-q="q10"></div>
-      </div>
-      <textarea class="notes-area" id="notes-q10" placeholder="Ce qu'il demande concrètement..."></textarea>
-      <div class="signals">
-        <button class="signal-btn positive" data-q="q10" data-sig="Demande des outils concrets">✓ Demande outils</button>
-        <button class="signal-btn positive" data-q="q10" data-sig="Mentionne le suivi régulier">✓ Veut du suivi</button>
-        <button class="signal-btn negative" data-q="q10" data-sig="Dit qu'il n'a besoin de rien">⚠ Rien demandé</button>
-        <button class="signal-btn negative" data-q="q10" data-sig="Demandes déraisonnables">⚠ Demandes excessives</button>
-      </div>
+  <div class="card" id="qcard-q10">
+    <div class="q-text">« Qu'est-ce qu'il te faudrait de ma part pour réussir dans ce rôle ? »</div>
+    <div class="q-hint"><strong>Ce que vous cherchez :</strong> Demande d'outils concrets. "Je me débrouille seul" = il n'a pas compris le rôle.</div>
+    <div class="rating-row"><span class="rating-label">Note</span><div class="stars" data-q="q10"></div></div>
+    <textarea class="notes-area" id="notes-q10" placeholder="Ce qu'il demande concrètement..."></textarea>
+    <div class="signals">
+      <button class="signal-btn positive" data-q="q10" data-sig="Demande des outils concrets">✓ Demande outils</button>
+      <button class="signal-btn positive" data-q="q10" data-sig="Veut du suivi régulier">✓ Veut du suivi</button>
+      <button class="signal-btn negative" data-q="q10" data-sig="Dit qu'il n'a besoin de rien">⚠ Rien demandé</button>
+      <button class="signal-btn negative" data-q="q10" data-sig="Demandes excessives">⚠ Excessif</button>
     </div>
   </div>
 
   <div class="divider"></div>
 
   <!-- BLOC 4 -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">4</div>
-      <div>
-        <div class="section-title">Question miroir — La plus importante</div>
-        <div class="section-subtitle">~5 min — En toute fin d'entretien. Un bon candidat nomme un frein réel.</div>
-      </div>
-    </div>
+  <div class="section-header"><div class="section-num">4</div><div><div class="section-title">Question miroir — La plus importante</div><div class="section-sub">~5 min — En fin d'entretien. Un bon candidat nomme un frein réel.</div></div></div>
 
-    <!-- Q11 -->
-    <div class="question-card" id="qcard-q11" style="border-left:3px solid var(--navy);">
-      <div class="question-text">« Selon toi, quelles sont tes vraies forces pour ce rôle, et qu'est-ce qui pourrait être un <em>frein</em> ? »</div>
-      <div class="question-hint">
-        <strong>C'est la question la plus révélatrice.</strong> Un bon candidat nomme au moins un frein réel et spécifique. "Je n'ai pas d'expérience commerciale formelle" est une bonne réponse. "Je ne vois pas de frein" est le pire signal possible.
-      </div>
-      <div class="rating-row">
-        <span class="rating-label">Qualité</span>
-        <div class="stars" data-q="q11"></div>
-      </div>
-      <textarea class="notes-area" id="notes-q11" placeholder="Forces citées + freins cités..."></textarea>
-      <div class="signals">
-        <button class="signal-btn positive" data-q="q11" data-sig="Nomme un frein réel et spécifique">✓ Frein réel nommé</button>
-        <button class="signal-btn positive" data-q="q11" data-sig="Forces pertinentes et vérifiables">✓ Forces pertinentes</button>
-        <button class="signal-btn negative" data-q="q11" data-sig="Ne voit aucun frein">⚠ Aucun frein identifié</button>
-        <button class="signal-btn negative" data-q="q11" data-sig="Réponse générique / convenue">⚠ Réponse générique</button>
-      </div>
+  <div class="card card-navy" id="qcard-q11">
+    <div class="q-text">« Quelles sont tes vraies forces pour ce rôle — et qu'est-ce qui pourrait être un <em>frein</em> ? »</div>
+    <div class="q-hint"><strong>La question la plus révélatrice.</strong> "Je ne vois pas de frein" = pire signal. "Je n'ai pas d'expérience commerciale formelle" = bonne réponse.</div>
+    <div class="rating-row"><span class="rating-label">Note</span><div class="stars" data-q="q11"></div></div>
+    <textarea class="notes-area" id="notes-q11" placeholder="Forces citées + freins cités..."></textarea>
+    <div class="signals">
+      <button class="signal-btn positive" data-q="q11" data-sig="Nomme un frein réel et spécifique">✓ Frein réel nommé</button>
+      <button class="signal-btn positive" data-q="q11" data-sig="Forces pertinentes">✓ Forces pertinentes</button>
+      <button class="signal-btn negative" data-q="q11" data-sig="Ne voit aucun frein">⚠ Aucun frein</button>
+      <button class="signal-btn negative" data-q="q11" data-sig="Réponse générique">⚠ Générique</button>
     </div>
   </div>
 
   <div class="divider"></div>
 
   <!-- IMPRESSION GLOBALE -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">+</div>
-      <div>
-        <div class="section-title">Impression globale</div>
-        <div class="section-subtitle">Deux évaluations subjectives mais importantes.</div>
-      </div>
-    </div>
+  <div class="section-header"><div class="section-num">+</div><div><div class="section-title">Impression globale</div><div class="section-sub">Deux évaluations subjectives importantes.</div></div></div>
 
-    <div class="question-card" id="qcard-q12">
-      <div class="question-text">Aisance relationnelle et présence terrain</div>
-      <div class="question-hint">Est-ce que vous l'imaginez frapper à la porte d'un responsable d'ONG et décrocher un RDV ? Confiance naturelle, langage corporel, regard.</div>
-      <div class="rating-row">
-        <span class="rating-label">Qualité</span>
-        <div class="stars" data-q="q12"></div>
-      </div>
-      <textarea class="notes-area" id="notes-q12" placeholder="Impression générale..."></textarea>
-    </div>
-
-    <div class="question-card" id="qcard-q13">
-      <div class="question-text">Niveau d'engagement et de sérieux perçu</div>
-      <div class="question-hint">A-t-il préparé cet entretien ? Pose-t-il des questions pertinentes sur le rôle ? Traduit-il une vraie motivation professionnelle ou de la complaisance ?</div>
-      <div class="rating-row">
-        <span class="rating-label">Qualité</span>
-        <div class="stars" data-q="q13"></div>
-      </div>
-      <textarea class="notes-area" id="notes-q13" placeholder="Impression générale..."></textarea>
-    </div>
+  <div class="card" id="qcard-q12">
+    <div class="q-text">Aisance relationnelle et présence terrain</div>
+    <div class="q-hint">Vous l'imaginez frapper à la porte d'un responsable d'ONG et décrocher un RDV ?</div>
+    <div class="rating-row"><span class="rating-label">Note</span><div class="stars" data-q="q12"></div></div>
+    <textarea class="notes-area" id="notes-q12" placeholder="Impression générale..."></textarea>
   </div>
 
-  <!-- SCORECARD FINALE -->
+  <div class="card" id="qcard-q13">
+    <div class="q-text">Niveau d'engagement et de sérieux perçu</div>
+    <div class="q-hint">A-t-il préparé cet entretien ? Pose-t-il des questions pertinentes sur le rôle ?</div>
+    <div class="rating-row"><span class="rating-label">Note</span><div class="stars" data-q="q13"></div></div>
+    <textarea class="notes-area" id="notes-q13" placeholder="Impression générale..."></textarea>
+  </div>
+
+  <!-- SCORECARD -->
   <div class="scorecard">
     <h3>Verdict de l'entretien</h3>
-
     <div class="score-grid">
-      <div class="score-item">
-        <div>
-          <div class="score-item-label">Motivation réelle</div>
-          <div style="font-size:11px;color:var(--muted);">Q1, Q2, Q3</div>
-        </div>
-        <div class="score-item-val" id="bloc1-score">—</div>
-      </div>
-      <div class="score-item">
-        <div>
-          <div class="score-item-label">Compétences commerciales</div>
-          <div style="font-size:11px;color:var(--muted);">Q4, Q5, Q6, Q7</div>
-        </div>
-        <div class="score-item-val" id="bloc2-score">—</div>
-      </div>
-      <div class="score-item">
-        <div>
-          <div class="score-item-label">Alignement conditions</div>
-          <div style="font-size:11px;color:var(--muted);">Q8, Q9, Q10</div>
-        </div>
-        <div class="score-item-val" id="bloc3-score">—</div>
-      </div>
-      <div class="score-item">
-        <div>
-          <div class="score-item-label">Lucidité & Engagement</div>
-          <div style="font-size:11px;color:var(--muted);">Q11, Q12, Q13</div>
-        </div>
-        <div class="score-item-val" id="bloc4-score">—</div>
-      </div>
+      <div class="score-item"><div><div style="font-size:13px;font-weight:500;">Motivation réelle</div><div style="font-size:11px;color:var(--muted)">Q1, Q2, Q3</div></div><div class="score-item-val" id="bloc1-score">—</div></div>
+      <div class="score-item"><div><div style="font-size:13px;font-weight:500;">Compétences commerciales</div><div style="font-size:11px;color:var(--muted)">Q4, Q5, Q6, Q7</div></div><div class="score-item-val" id="bloc2-score">—</div></div>
+      <div class="score-item"><div><div style="font-size:13px;font-weight:500;">Alignement conditions</div><div style="font-size:11px;color:var(--muted)">Q8, Q9, Q10</div></div><div class="score-item-val" id="bloc3-score">—</div></div>
+      <div class="score-item"><div><div style="font-size:13px;font-weight:500;">Lucidité & Engagement</div><div style="font-size:11px;color:var(--muted)">Q11, Q12, Q13</div></div><div class="score-item-val" id="bloc4-score">—</div></div>
     </div>
-
     <div class="final-verdict" id="final-verdict" style="background:var(--bg);border:1px solid var(--border);">
       <h4 style="color:var(--muted);">Complétez l'entretien pour voir le verdict</h4>
       <p style="color:var(--muted);">Évaluez au moins 10 questions pour obtenir une recommandation.</p>
     </div>
-
-    <!-- SIGNAUX CUMULÉS -->
-    <div style="margin-top:20px;" id="signals-summary" style="display:none;">
+    <div style="margin-top:20px;" id="signals-summary">
       <div style="display:flex;gap:16px;flex-wrap:wrap;">
-        <div style="flex:1;min-width:200px;">
-          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:8px;font-weight:600;">✓ Signaux positifs</div>
-          <div id="positive-signals" style="font-size:13px;color:var(--text);line-height:1.8;"></div>
-        </div>
-        <div style="flex:1;min-width:200px;">
-          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--red);margin-bottom:8px;font-weight:600;">⚠ Signaux d'alerte</div>
-          <div id="negative-signals" style="font-size:13px;color:var(--text);line-height:1.8;"></div>
-        </div>
+        <div style="flex:1;min-width:200px;"><div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:8px;font-weight:600;">✓ Signaux positifs</div><div id="positive-signals" style="font-size:13px;line-height:1.8;color:var(--muted)">Aucun signal noté</div></div>
+        <div style="flex:1;min-width:200px;"><div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--red);margin-bottom:8px;font-weight:600;">⚠ Signaux d'alerte</div><div id="negative-signals" style="font-size:13px;line-height:1.8;color:var(--muted)">Aucun signal noté</div></div>
       </div>
     </div>
-
-    <!-- AI ANALYSIS -->
     <div class="ai-section">
-      <button class="ai-btn" id="ai-btn" onclick="runAIAnalysis()">
-        <span>✦</span>
-        Générer l'analyse IA de l'entretien
-      </button>
+      <button class="ai-btn" id="ai-btn" onclick="runAIAnalysis()"><span>✦</span>Générer l'analyse IA de l'entretien</button>
       <div class="ai-output" id="ai-output"></div>
     </div>
-
     <div class="action-bar">
       <button class="btn-secondary" onclick="window.print()">🖨 Imprimer</button>
-      <button class="btn-secondary" onclick="exportNotes()">📋 Copier le résumé</button>
-      <button class="btn-secondary" onclick="resetAll()" style="color:var(--red);">↺ Réinitialiser</button>
+      <button class="btn-secondary" onclick="exportNotes()">📋 Copier résumé</button>
+      <button class="btn-secondary" onclick="showTab('test')" style="background:var(--navy);color:var(--white);border-color:var(--navy)">📝 Lancer le test →</button>
     </div>
   </div>
 
 </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PAGE TEST -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page" id="page-test">
+<div id="test-intro-view">
+<div class="candidate-view">
+  <div class="cand-intro">
+    <div style="font-size:48px;margin-bottom:16px;">📝</div>
+    <h2>Test de qualification</h2>
+    <p>Ce test de 10 minutes évalue votre compréhension du rôle, votre connaissance du cabinet et votre réactivité face à des situations terrain réelles.</p>
+    <p style="margin-top:12px;font-size:13px;">7 questions — Répondez avec vos propres mots. Soyez honnête.</p>
+    <div style="display:flex;gap:24px;justify-content:center;margin-top:24px;">
+      <div style="text-align:center;"><div style="font-size:28px;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif">7</div><div style="font-size:12px;color:var(--muted)">Questions</div></div>
+      <div style="text-align:center;"><div style="font-size:28px;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif">10</div><div style="font-size:12px;color:var(--muted)">Minutes</div></div>
+      <div style="text-align:center;"><div style="font-size:28px;font-weight:700;color:var(--navy);font-family:'Playfair Display',serif">3</div><div style="font-size:12px;color:var(--muted)">Thèmes</div></div>
+    </div>
+    <button class="start-btn" onclick="startTest()">Commencer le test →</button>
+  </div>
+</div>
+</div>
+
+<div id="test-running-view" style="display:none;">
+<div class="test-container">
+
+  <!-- HEADER TEST -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;">
+    <div>
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:4px;">Question <span id="q-current">1</span> sur 7</div>
+      <div class="progress-bar" style="width:300px;"><div class="progress-fill" id="test-prog" style="width:14%"></div></div>
+    </div>
+    <div class="timer-display" id="timer">10:00</div>
+  </div>
+
+  <!-- Q1 — QCM PITCH -->
+  <div class="test-question active" id="tq1">
+    <div class="test-q-num">Question 1 / 7</div>
+    <div class="test-q-type type-qcm">QCM</div>
+    <div class="test-q-text">Un prospect vous dit : "Votre concurrent propose la même chose 30% moins cher." Que répondez-vous ?</div>
+    <div class="qcm-options">
+      <button class="qcm-opt" onclick="selectQCM(this, 'tq1', false)">Je vais en parler à ma directrice pour voir si on peut s'aligner sur ce prix.</button>
+      <button class="qcm-opt" onclick="selectQCM(this, 'tq1', false)">Notre qualité est supérieure, vous ne pouvez pas comparer.</button>
+      <button class="qcm-opt" onclick="selectQCM(this, 'tq1', false)">C'est intéressant — est-ce que vous savez exactement ce que ce cabinet inclut dans cette offre ?</button>
+      <button class="qcm-opt" onclick="selectQCM(this, 'tq1', true)">Je comprends, le prix est un critère important. Qu'est-ce qui compte le plus pour vous dans ce type de mission ?</button>
+    </div>
+    <div class="q-feedback" id="fb-tq1">
+      <strong>✓ Bonne réponse.</strong> Recentrer sur la valeur plutôt que défendre le prix — c'est le réflexe du bon commercial. Les autres options sont soit une capitulation (A), soit une posture défensive qui tue la relation (B), soit une tactique correcte mais qui cherche à déstabiliser plutôt qu'à comprendre (C). La meilleure réponse ouvre un dialogue sur ce qui compte vraiment pour le client.
+    </div>
+    <div class="test-nav">
+      <div></div>
+      <button class="btn-primary" onclick="nextQ(1)" id="next-tq1" disabled>Suivant →</button>
+    </div>
+  </div>
+
+  <!-- Q2 — SITUATION PRÉSENTATION -->
+  <div class="test-question" id="tq2">
+    <div class="test-q-num">Question 2 / 7</div>
+    <div class="test-q-type type-situation">Mise en situation</div>
+    <div class="test-q-text">Un prospect vous demande : "C'est quoi exactement Dolph Stats ?" Expliquez-lui en 2 phrases maximum.</div>
+    <div class="test-q-context">Imaginez que vous êtes devant le directeur d'une entreprise privée à Dakar. Il n'a jamais entendu parler du cabinet. Vous avez 20 secondes. Écrivez exactement ce que vous diriez.</div>
+    <textarea class="test-textarea" id="ans-tq2" placeholder="Dolph Stats Consulting, c'est..." oninput="enableNext('tq2', this.value.length > 20)"></textarea>
+    <div class="q-feedback neutral" id="fb-tq2">
+      <strong>📌 À retenir.</strong> Une bonne réponse parle de ce que le client y gagne, pas de la structure interne. Exemple : "Dolph Stats, c'est un cabinet sénégalais qui aide les organisations à collecter des données fiables sur le terrain en Afrique de l'Ouest — rapidement et sans les complications logistiques habituelles. On a travaillé avec l'OIM, l'USAID et la FAO."
+    </div>
+    <div class="test-nav">
+      <button class="btn-outline" onclick="prevQ(2)">← Précédent</button>
+      <button class="btn-primary" onclick="nextQ(2)" id="next-tq2" disabled>Suivant →</button>
+    </div>
+  </div>
+
+  <!-- Q3 — QCM OBJECTION -->
+  <div class="test-question" id="tq3">
+    <div class="test-q-num">Question 3 / 7</div>
+    <div class="test-q-type type-qcm">QCM</div>
+    <div class="test-q-text">Un responsable vous dit : "Envoyez-nous une plaquette, on vous rappellera." Quelle est la meilleure réaction ?</div>
+    <div class="qcm-options">
+      <button class="qcm-opt" onclick="selectQCM(this, 'tq3', false)">Envoyer la plaquette et attendre</button>
+      <button class="qcm-opt" onclick="selectQCM(this, 'tq3', false)">Insister pour avoir un rendez-vous immédiatement</button>
+      <button class="qcm-opt" onclick="selectQCM(this, 'tq3', true)">Envoyer la plaquette et proposer un créneau précis pour un suivi</button>
+      <button class="qcm-opt" onclick="selectQCM(this, 'tq3', false)">Accepter et partir sans rien ajouter</button>
+    </div>
+    <div class="q-feedback" id="fb-tq3">
+      <strong>✓ Bonne réponse.</strong> Envoyer la plaquette valide la politesse, mais proposer un créneau précis garde la main sur la suite. Ne jamais laisser le prospect décider seul de quand (et si) il rappelle.
+    </div>
+    <div class="test-nav">
+      <button class="btn-outline" onclick="prevQ(3)">← Précédent</button>
+      <button class="btn-primary" onclick="nextQ(3)" id="next-tq3" disabled>Suivant →</button>
+    </div>
+  </div>
+
+  <!-- Q4 — SITUATION PITCH -->
+  <div class="test-question" id="tq4">
+    <div class="test-q-num">Question 4 / 7</div>
+    <div class="test-q-type type-situation">Mise en situation</div>
+    <div class="test-q-text">Rédigez votre pitch de 30 secondes pour une ONG locale à Dakar.</div>
+    <div class="test-q-context">Imaginez que vous venez de décrocher un appel. Le responsable a peu de temps. Écrivez exactement ce que vous diriez — pas un résumé, le texte réel.</div>
+    <textarea class="test-textarea" id="ans-tq4" placeholder="Bonjour, je m'appelle..." oninput="enableNext('tq4', this.value.length > 30)"></textarea>
+    <div class="q-feedback neutral" id="fb-tq4">
+      <strong>📌 À retenir.</strong> Un bon pitch parle du problème du client avant de parler du cabinet. Il se termine toujours par une demande de RDV précise, pas par "si vous êtes intéressés contactez-nous."
+    </div>
+    <div class="test-nav">
+      <button class="btn-outline" onclick="prevQ(4)">← Précédent</button>
+      <button class="btn-primary" onclick="nextQ(4)" id="next-tq4" disabled>Suivant →</button>
+    </div>
+  </div>
+
+  <!-- Q5 — SITUATION OBJECTION -->
+  <div class="test-question" id="tq5">
+    <div class="test-q-num">Question 5 / 7</div>
+    <div class="test-q-type type-situation">Mise en situation</div>
+    <div class="test-q-text">Répondez à cette objection : "On travaille déjà avec un cabinet, on est satisfaits."</div>
+    <div class="test-q-context">Vous êtes en visite terrain. Le directeur administratif vous dit cela après votre pitch. Que répondez-vous mot pour mot ?</div>
+    <textarea class="test-textarea" id="ans-tq5" placeholder="Je comprends tout à fait..." oninput="enableNext('tq5', this.value.length > 30)"></textarea>
+    <div class="q-feedback neutral" id="fb-tq5">
+      <strong>📌 À retenir.</strong> La bonne réponse ne conteste pas et ne cherche pas à remplacer. Elle ouvre une porte : "Est-ce que votre cabinet couvre toute la sous-région ?" ou "Certains de nos clients nous utilisent en complément pour des zones spécifiques."
+    </div>
+    <div class="test-nav">
+      <button class="btn-outline" onclick="prevQ(5)">← Précédent</button>
+      <button class="btn-primary" onclick="nextQ(5)" id="next-tq5" disabled>Suivant →</button>
+    </div>
+  </div>
+
+  <!-- Q6 — QCM CIBLES -->
+  <div class="test-question" id="tq6">
+    <div class="test-q-num">Question 6 / 7</div>
+    <div class="test-q-type type-qcm">QCM</div>
+    <div class="test-q-text">Parmi ces options, laquelle n'est PAS dans les cibles prioritaires de votre prospection ?</div>
+    <div class="qcm-options">
+      <button class="qcm-opt" onclick="selectQCM(this, 'tq6', false)">ONG locales actives à Dakar</button>
+      <button class="qcm-opt" onclick="selectQCM(this, 'tq6', false)">Cabinets internationaux cherchant des sous-traitants locaux</button>
+      <button class="qcm-opt" onclick="selectQCM(this, 'tq6', true)">Particuliers cherchant des études personnelles</button>
+      <button class="qcm-opt" onclick="selectQCM(this, 'tq6', false)">Entreprises privées avec des besoins en études de marché</button>
+    </div>
+    <div class="q-feedback" id="fb-tq6">
+      <strong>✓ Bonne réponse.</strong> Dolph Stats travaille avec des organisations institutionnelles et des entreprises, pas avec des particuliers. Concentrez votre énergie terrain sur les 3 segments définis.
+    </div>
+    <div class="test-nav">
+      <button class="btn-outline" onclick="prevQ(6)">← Précédent</button>
+      <button class="btn-primary" onclick="nextQ(6)" id="next-tq6" disabled>Suivant →</button>
+    </div>
+  </div>
+
+  <!-- Q7 — SITUATION LIBRE -->
+  <div class="test-question" id="tq7">
+    <div class="test-q-num">Question 7 / 7</div>
+    <div class="test-q-type type-situation">Mise en situation</div>
+    <div class="test-q-text">Vous avez fait 15 visites ce mois-ci. Aucun contrat signé. Comment vous analysez la situation et que faites-vous le mois prochain ?</div>
+    <div class="test-q-context">Il n'y a pas de bonne ou mauvaise réponse unique ici. Ce qu'on cherche : votre façon de réfléchir, d'analyser et de rebondir.</div>
+    <textarea class="test-textarea" id="ans-tq7" placeholder="D'abord, j'analyserais..." style="min-height:150px;" oninput="enableNext('tq7', this.value.length > 50)"></textarea>
+    <div class="q-feedback neutral" id="fb-tq7">
+      <strong>📌 Ce qu'on évalue ici.</strong> La capacité à analyser sans se décourager, à identifier ce qui n'a pas fonctionné (mauvais ciblage ? mauvais pitch ? mauvais timing ?) et à proposer un plan concret. Un commercial qui ne sait pas pourquoi ça ne marche pas ne peut pas s'améliorer.
+    </div>
+    <div class="test-nav">
+      <button class="btn-outline" onclick="prevQ(7)">← Précédent</button>
+      <button class="btn-primary" onclick="finishTest()" id="next-tq7" disabled>Terminer le test ✓</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- RÉSULTATS TEST -->
+<div id="test-result-view" style="display:none;">
+<div class="test-container">
+  <div class="result-hero">
+    <div class="result-score-big" id="test-score-big">—</div>
+    <div class="result-score-label">Score QCM (questions à choix multiples)</div>
+    <div class="result-verdict" id="test-verdict-text">—</div>
+  </div>
+
+  <div class="result-grid">
+    <div class="result-item"><div class="rv" id="res-qcm">—</div><div class="rl">QCM corrects</div></div>
+    <div class="result-item"><div class="rv" id="res-situations">3</div><div class="rl">Mises en situation</div></div>
+    <div class="result-item"><div class="rv" id="res-time">—</div><div class="rl">Temps utilisé</div></div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;color:var(--navy);font-size:20px;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--gold);">Revue des réponses</h3>
+
+  <div id="answers-review"></div>
+
+  <div style="margin-top:24px;display:flex;gap:12px;">
+    <button class="btn-primary" onclick="showTab('resultats')" style="flex:1;">Voir les résultats complets →</button>
+    <button class="btn-outline" onclick="showTab('entretien')" style="flex:1;">← Retour entretien</button>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PAGE RÉSULTATS COMBINÉS -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page" id="page-resultats">
+<div class="main">
+
+  <div class="intro-card" style="margin-bottom:32px;">
+    <h2>Résultats combinés — <span id="res-cand-name">Malang Faty</span></h2>
+    <p>Vue d'ensemble de l'entretien et du test de qualification.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;">
+    <div class="card" style="text-align:center;padding:28px 20px;">
+      <div style="font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:var(--navy);" id="res-entretien-score">—</div>
+      <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px;">Score entretien /5</div>
+    </div>
+    <div class="card" style="text-align:center;padding:28px 20px;">
+      <div style="font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:var(--navy);" id="res-test-score">—</div>
+      <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px;">Score test /3 QCM</div>
+    </div>
+    <div class="card" style="text-align:center;padding:28px 20px;">
+      <div style="font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:var(--gold);" id="res-global-verdict">—</div>
+      <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px;">Verdict global</div>
+    </div>
+  </div>
+
+  <div class="scorecard">
+    <h3>Recommandation finale</h3>
+    <div id="final-recommandation" style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;">
+      <p style="color:var(--muted);">Complétez l'entretien et le test pour obtenir la recommandation finale.</p>
+    </div>
+
+    <div style="margin-top:24px;" id="situations-review">
+      <h4 style="font-family:'Playfair Display',serif;color:var(--navy);font-size:18px;margin-bottom:16px;">Réponses aux mises en situation</h4>
+      <div id="situations-content"><p style="color:var(--muted);font-size:14px;">Le test n'a pas encore été passé.</p></div>
+    </div>
+
+    <div class="ai-section">
+      <button class="ai-btn" onclick="runFinalAnalysis()"><span>✦</span>Analyse IA complète entretien + test</button>
+      <div class="ai-output" id="final-ai-output"></div>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn-secondary" onclick="window.print()">🖨 Imprimer</button>
+      <button class="btn-secondary" onclick="exportFull()">📋 Exporter tout</button>
+    </div>
+  </div>
+
+</div>
+</div>
 
 <script>
-// =====================
-// DATA
-// =====================
-const questions = {
-  q1: { bloc: 1, weight: 1 },
-  q2: { bloc: 1, weight: 1 },
-  q3: { bloc: 1, weight: 1 },
-  q4: { bloc: 2, weight: 1.5 },
-  q5: { bloc: 2, weight: 1.5 },
-  q6: { bloc: 2, weight: 1 },
-  q7: { bloc: 2, weight: 0.5 },
-  q8: { bloc: 3, weight: 1.5 },
-  q9: { bloc: 3, weight: 1 },
-  q10: { bloc: 3, weight: 1 },
-  q11: { bloc: 4, weight: 2 },
-  q12: { bloc: 4, weight: 1 },
-  q13: { bloc: 4, weight: 1 },
-};
+// ═══════════════════════
+// NAV
+// ═══════════════════════
+function showTab(tab) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + tab).classList.add('active');
+  const tabs = { entretien: 0, test: 1, resultats: 2 };
+  document.querySelectorAll('.tab-btn')[tabs[tab]].classList.add('active');
+  if (tab === 'resultats') updateResultsPage();
+  window.scrollTo(0, 0);
+}
 
+// ═══════════════════════
+// ENTRETIEN LOGIC
+// ═══════════════════════
+const questions = {
+  q1:{bloc:1,weight:1}, q2:{bloc:1,weight:1}, q3:{bloc:1,weight:1},
+  q4:{bloc:2,weight:1.5}, q5:{bloc:2,weight:1.5}, q6:{bloc:2,weight:1}, q7:{bloc:2,weight:0.5},
+  q8:{bloc:3,weight:1.5}, q9:{bloc:3,weight:1}, q10:{bloc:3,weight:1},
+  q11:{bloc:4,weight:2}, q12:{bloc:4,weight:1}, q13:{bloc:4,weight:1},
+};
 const ratings = {};
 const signals = { positive: [], negative: [] };
 
-// =====================
-// STARS INIT
-// =====================
 document.querySelectorAll('.stars').forEach(container => {
   const q = container.dataset.q;
-  const starColors = ['active-red', 'active-orange', 'active-yellow', 'active-lime', 'active-green'];
+  const cols = ['r1','r2','r3','r4','r5'];
   for (let i = 1; i <= 5; i++) {
     const star = document.createElement('div');
     star.className = 'star';
     star.dataset.val = i;
-    star.dataset.q = q;
     star.textContent = '★';
     star.addEventListener('click', () => setRating(q, i));
     container.appendChild(star);
@@ -900,251 +857,297 @@ document.querySelectorAll('.stars').forEach(container => {
 
 function setRating(q, val) {
   ratings[q] = val;
-  const container = document.querySelector(`.stars[data-q="${q}"]`);
-  const starColors = ['active-red', 'active-orange', 'active-yellow', 'active-lime', 'active-green'];
-  container.querySelectorAll('.star').forEach((star, idx) => {
-    star.className = 'star';
-    if (idx < val) star.classList.add(starColors[val - 1]);
+  const cols = ['r1','r2','r3','r4','r5'];
+  document.querySelectorAll(`.stars[data-q="${q}"] .star`).forEach((s, i) => {
+    s.className = 'star';
+    if (i < val) s.classList.add(cols[val - 1]);
   });
   updateScores();
   updateProgress();
 }
 
-// =====================
-// SIGNAL BUTTONS
-// =====================
 document.querySelectorAll('.signal-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    const isPositive = btn.classList.contains('positive');
+    const isP = btn.classList.contains('positive');
     const sig = btn.dataset.sig;
-    const list = isPositive ? signals.positive : signals.negative;
+    const list = isP ? signals.positive : signals.negative;
     const idx = list.indexOf(sig);
-    if (idx === -1) {
-      list.push(sig);
-      btn.classList.add('active');
-    } else {
-      list.splice(idx, 1);
-      btn.classList.remove('active');
-    }
-    updateSignalsSummary();
+    if (idx === -1) { list.push(sig); btn.classList.add('active'); }
+    else { list.splice(idx, 1); btn.classList.remove('active'); }
+    updateSignals();
   });
 });
 
-// =====================
-// SCORES
-// =====================
 function getBlocScore(bloc) {
-  const qs = Object.entries(questions).filter(([k, v]) => v.bloc === bloc);
+  const qs = Object.entries(questions).filter(([k,v]) => v.bloc === bloc);
   const rated = qs.filter(([k]) => ratings[k]);
-  if (rated.length === 0) return null;
-  const totalWeight = rated.reduce((sum, [k, v]) => sum + v.weight, 0);
-  const weightedSum = rated.reduce((sum, [k, v]) => sum + (ratings[k] * v.weight), 0);
-  return (weightedSum / totalWeight).toFixed(1);
+  if (!rated.length) return null;
+  const tw = rated.reduce((s,[k,v]) => s + v.weight, 0);
+  const ws = rated.reduce((s,[k,v]) => s + ratings[k]*v.weight, 0);
+  return (ws/tw).toFixed(1);
 }
 
 function getGlobalScore() {
   const rated = Object.keys(questions).filter(k => ratings[k]);
   if (rated.length < 3) return null;
-  const totalWeight = rated.reduce((sum, k) => sum + questions[k].weight, 0);
-  const weightedSum = rated.reduce((sum, k) => sum + (ratings[k] * questions[k].weight), 0);
-  return (weightedSum / totalWeight).toFixed(1);
+  const tw = rated.reduce((s,k) => s + questions[k].weight, 0);
+  const ws = rated.reduce((s,k) => s + ratings[k]*questions[k].weight, 0);
+  return (ws/tw).toFixed(1);
 }
 
 function updateScores() {
-  [1, 2, 3, 4].forEach(bloc => {
-    const score = getBlocScore(bloc);
-    document.getElementById(`bloc${bloc}-score`).textContent = score ? `${score}/5` : '—';
+  [1,2,3,4].forEach(b => {
+    const s = getBlocScore(b);
+    document.getElementById(`bloc${b}-score`).textContent = s ? `${s}/5` : '—';
   });
+  const g = getGlobalScore();
+  document.getElementById('global-score').textContent = g || '—';
+  document.getElementById('res-entretien-score').textContent = g || '—';
+  if (g) renderVerdict(parseFloat(g));
+}
 
-  const global = getGlobalScore();
-  const scoreEl = document.getElementById('global-score');
-  const verdictEl = document.getElementById('header-verdict');
-  const finalEl = document.getElementById('final-verdict');
-
-  if (global) {
-    scoreEl.textContent = global;
-    const g = parseFloat(global);
-
-    let verdictData;
-    if (g >= 4.2) {
-      verdictData = {
-        pill: { bg: '#e8f5ee', color: '#1e8449', text: '✓ Recruter' },
-        final: { bg: '#e8f5ee', border: '#2d7a4f', titleColor: '#1e8449', title: '✓ Recommandation : Lancer la mission', text: `Score de ${global}/5 — Profil solide. Les signaux clés sont positifs. Lancez la mission avec le cadre défini : objectifs à 3 mois, fixe + commission, bilan formel en fin de période.` }
-      };
-    } else if (g >= 3.3) {
-      verdictData = {
-        pill: { bg: '#fef3e2', color: '#d4780a', text: '~ Tester avec suivi' },
-        final: { bg: '#fef3e2', border: '#e67e22', titleColor: '#d4780a', title: '~ Recommandation : Mission avec suivi renforcé', text: `Score de ${global}/5 — Profil acceptable mais avec des zones de fragilité. Lancez sur 6 semaines avec un point hebdomadaire obligatoire. Décision de reconduction au bout d'un mois selon les résultats terrain réels.` }
-      };
-    } else if (g >= 2.5) {
-      verdictData = {
-        pill: { bg: '#fff3cd', color: '#856404', text: '⚠ Hésiter' },
-        final: { bg: '#fff3cd', border: '#f39c12', titleColor: '#856404', title: '⚠ Recommandation : Ne pas lancer sans travail préalable', text: `Score de ${global}/5 — Trop de signaux d'alerte pour une mission terrain immédiate. Organisez 2–3 sessions de formation commerciale avant de l'envoyer prospecter. Réévaluez dans 3 semaines.` }
-      };
-    } else {
-      verdictData = {
-        pill: { bg: '#fdf0ee', color: '#c0392b', text: '✗ Ne pas retenir' },
-        final: { bg: '#fdf0ee', border: '#e74c3c', titleColor: '#c0392b', title: '✗ Recommandation : Ne pas retenir pour ce rôle', text: `Score de ${global}/5 — Le profil ne correspond pas aux exigences d'un rôle commercial terrain. Communiquez-lui ce verdict avec clarté et bienveillance. Il reste un bon enquêteur — ne compromettez pas cette relation.` }
-      };
-    }
-
-    verdictEl.style.background = verdictData.pill.bg;
-    verdictEl.style.color = verdictData.pill.color;
-    verdictEl.textContent = verdictData.pill.text;
-    finalEl.style.background = verdictData.final.bg;
-    finalEl.style.border = `1px solid ${verdictData.final.border}`;
-    finalEl.innerHTML = `<h4 style="color:${verdictData.final.titleColor}">${verdictData.final.title}</h4><p>${verdictData.final.text}</p>`;
-  }
+function renderVerdict(g) {
+  const vp = document.getElementById('header-verdict');
+  const fv = document.getElementById('final-verdict');
+  let d;
+  if (g >= 4.2) d = { pill:'✓ Recruter', pbg:'#e8f5ee', pc:'#1e8449', bg:'#e8f5ee', bc:'#2d7a4f', tc:'#1e8449', title:'✓ Recommandation : Lancer la mission', text:`Score ${g}/5. Profil solide. Lancez la mission avec le cadre défini : objectifs 3 mois, fixe + commission, bilan formel.` };
+  else if (g >= 3.3) d = { pill:'~ Tester avec suivi', pbg:'#fef3e2', pc:'#d4780a', bg:'#fef3e2', bc:'#e67e22', tc:'#d4780a', title:'~ Recommandation : Mission avec suivi renforcé', text:`Score ${g}/5. Profil acceptable avec zones de fragilité. Lancez sur 6 semaines, point hebdomadaire obligatoire.` };
+  else if (g >= 2.5) d = { pill:'⚠ Hésiter', pbg:'#fff3cd', pc:'#856404', bg:'#fff3cd', bc:'#f39c12', tc:'#856404', title:'⚠ Pas encore prêt pour le terrain', text:`Score ${g}/5. Trop de signaux d'alerte. Formation commerciale d'abord. Réévaluez dans 3 semaines.` };
+  else d = { pill:'✗ Ne pas retenir', pbg:'#fdf0ee', pc:'#c0392b', bg:'#fdf0ee', bc:'#e74c3c', tc:'#c0392b', title:'✗ Profil insuffisant pour ce rôle', text:`Score ${g}/5. Ne correspond pas aux exigences commerciales terrain. Communiquez-lui le résultat avec bienveillance.` };
+  vp.style.cssText = `background:${d.pbg};color:${d.pc};padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;`;
+  vp.textContent = d.pill;
+  fv.style.cssText = `background:${d.bg};border:1px solid ${d.bc};border-radius:12px;padding:24px 28px;text-align:center;`;
+  fv.innerHTML = `<h4 style="color:${d.tc};font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px;">${d.title}</h4><p style="font-size:14px;line-height:1.7;max-width:500px;margin:0 auto;">${d.text}</p>`;
+  document.getElementById('res-global-verdict').textContent = d.pill.split(' ')[0];
 }
 
 function updateProgress() {
   const rated = Object.keys(questions).filter(k => ratings[k]).length;
-  const total = Object.keys(questions).length;
-  const pct = (rated / total) * 100;
+  const pct = (rated / 13) * 100;
   document.getElementById('progress-fill').style.width = pct + '%';
-  document.getElementById('progress-text').textContent = `${rated} question${rated > 1 ? 's' : ''} évaluée${rated > 1 ? 's' : ''} sur ${total}`;
+  document.getElementById('progress-text').textContent = `${rated} question${rated>1?'s':''} évaluée${rated>1?'s':''} sur 13`;
 }
 
-function updateSignalsSummary() {
-  const posEl = document.getElementById('positive-signals');
-  const negEl = document.getElementById('negative-signals');
-  posEl.innerHTML = signals.positive.length ? signals.positive.map(s => `<div>• ${s}</div>`).join('') : '<div style="color:var(--muted)">Aucun signal positif noté</div>';
-  negEl.innerHTML = signals.negative.length ? signals.negative.map(s => `<div>• ${s}</div>`).join('') : '<div style="color:var(--muted)">Aucun signal d\'alerte noté</div>';
-  document.getElementById('signals-summary').style.display = 'block';
+function updateSignals() {
+  document.getElementById('positive-signals').innerHTML = signals.positive.length ? signals.positive.map(s=>`<div>• ${s}</div>`).join('') : '<span style="color:var(--muted)">Aucun signal noté</span>';
+  document.getElementById('negative-signals').innerHTML = signals.negative.length ? signals.negative.map(s=>`<div>• ${s}</div>`).join('') : '<span style="color:var(--muted)">Aucun signal noté</span>';
 }
 
-// =====================
-// AI ANALYSIS
-// =====================
+// ═══════════════════════
+// TEST LOGIC
+// ═══════════════════════
+let currentQ = 1;
+let timerInterval = null;
+let timeLeft = 600;
+let testStartTime = null;
+let qcmScore = 0;
+const qcmAnswers = {};
+const situationAnswers = {};
+let testFinished = false;
+
+function startTest() {
+  document.getElementById('test-intro-view').style.display = 'none';
+  document.getElementById('test-running-view').style.display = 'block';
+  testStartTime = Date.now();
+  startTimer();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const m = Math.floor(timeLeft / 60).toString().padStart(2,'0');
+    const s = (timeLeft % 60).toString().padStart(2,'0');
+    const el = document.getElementById('timer');
+    el.textContent = `${m}:${s}`;
+    el.className = 'timer-display' + (timeLeft < 120 ? ' warning' : '') + (timeLeft < 60 ? ' danger' : '');
+    if (timeLeft <= 0) { clearInterval(timerInterval); finishTest(); }
+  }, 1000);
+}
+
+function selectQCM(btn, qId, isCorrect) {
+  const container = btn.parentElement;
+  if (container.querySelector('.correct') || container.querySelector('.wrong')) return;
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) container.querySelectorAll('.qcm-opt').forEach(b => { if (b !== btn) { b.disabled = true; } });
+  qcmAnswers[qId] = { selected: btn.textContent, correct: isCorrect };
+  if (isCorrect) qcmScore++;
+  const fb = document.getElementById(`fb-${qId}`);
+  fb.classList.add('show', isCorrect ? 'good' : 'bad');
+  document.getElementById(`next-${qId}`).disabled = false;
+}
+
+function enableNext(qId, condition) {
+  document.getElementById(`next-${qId}`).disabled = !condition;
+  if (condition) {
+    const qNum = parseInt(qId.replace('tq',''));
+    const ans = document.getElementById(`ans-${qId}`).value;
+    situationAnswers[qId] = ans;
+    const fb = document.getElementById(`fb-${qId}`);
+    fb.classList.add('show');
+  }
+}
+
+function nextQ(n) {
+  if (n === 4 || n === 5 || n === 7) {
+    situationAnswers[`tq${n}`] = document.getElementById(`ans-tq${n}`)?.value || '';
+  }
+  document.getElementById(`tq${n}`).classList.remove('active');
+  currentQ = n + 1;
+  document.getElementById(`tq${n+1}`).classList.add('active');
+  document.getElementById('q-current').textContent = n + 1;
+  document.getElementById('test-prog').style.width = `${((n)/7)*100}%`;
+  window.scrollTo(0,0);
+}
+
+function prevQ(n) {
+  document.getElementById(`tq${n}`).classList.remove('active');
+  currentQ = n - 1;
+  document.getElementById(`tq${n-1}`).classList.add('active');
+  document.getElementById('q-current').textContent = n - 1;
+}
+
+function finishTest() {
+  clearInterval(timerInterval);
+  testFinished = true;
+  situationAnswers['tq7'] = document.getElementById('ans-tq7')?.value || '';
+  situationAnswers['tq4'] = document.getElementById('ans-tq4')?.value || '';
+  situationAnswers['tq5'] = document.getElementById('ans-tq5')?.value || '';
+  situationAnswers['tq2'] = document.getElementById('ans-tq2')?.value || '';
+  const elapsed = Math.round((Date.now() - testStartTime) / 1000);
+  const m = Math.floor(elapsed/60), s = elapsed%60;
+  document.getElementById('test-running-view').style.display = 'none';
+  document.getElementById('test-result-view').style.display = 'block';
+  const pct = Math.round((qcmScore/3)*100);
+  document.getElementById('test-score-big').textContent = `${pct}%`;
+  document.getElementById('res-qcm').textContent = `${qcmScore}/3`;
+  document.getElementById('res-time').textContent = `${m}m${s < 10 ? '0'+s : s}s`;
+  document.getElementById('res-test-score').textContent = `${qcmScore}/3`;
+  let vt, vc;
+  if (pct >= 67) { vt = '✓ Connaissances solides'; vc = '#1e8449'; }
+  else if (pct >= 33) { vt = '~ Connaissances partielles'; vc = '#d4780a'; }
+  else { vt = '⚠ À renforcer'; vc = '#c0392b'; }
+  document.getElementById('test-verdict-text').style.color = vc;
+  document.getElementById('test-verdict-text').textContent = vt;
+  const rev = document.getElementById('answers-review');
+  rev.innerHTML = '';
+  const qcmQ = [
+    { id:'tq1', q:'Concurrent 30% moins cher — que répondez-vous ?', correct:'Recentrer sur la valeur : "Qu\'est-ce qui compte le plus pour vous ?"' },
+    { id:'tq3', q:'Réaction à "envoyez une plaquette" ?', correct:'Envoyer + proposer un créneau précis' },
+    { id:'tq6', q:"Quelle cible n'est PAS prioritaire ?", correct:'Particuliers' },
+  ];
+  qcmQ.forEach(q => {
+    const a = qcmAnswers[q.id];
+    const ok = a?.correct;
+    rev.innerHTML += `<div class="answer-review"><div class="ar-q">${q.q}</div><div style="display:flex;gap:12px;"><div style="flex:1"><div class="ar-label">Votre réponse</div><div class="ar-val" style="border-left:3px solid ${ok?'#2d7a4f':'#c0392b'}">${a?.selected || 'Non répondu'}</div></div><div style="flex:1"><div class="ar-label">Bonne réponse</div><div class="ar-val" style="border-left:3px solid #2d7a4f">${q.correct}</div></div></div></div>`;
+  });
+  const situations = [
+    { id:'tq2', label:'Présentation Dolph Stats en 2 phrases' },
+    { id:'tq4', label:'Pitch 30 secondes ONG' },
+    { id:'tq5', label:'Objection : prestataire existant' },
+    { id:'tq7', label:'Analyse après 15 visites sans contrat' },
+  ];
+  situations.forEach(s => {
+    const ans = situationAnswers[s.id] || 'Aucune réponse';
+    rev.innerHTML += `<div class="answer-review"><div class="ar-q">Mise en situation : ${s.label}</div><div class="ar-label">Réponse</div><div class="ar-val" style="border-left:3px solid var(--gold)">${ans}</div></div>`;
+  });
+  window.scrollTo(0,0);
+}
+
+// ═══════════════════════
+// RÉSULTATS PAGE
+// ═══════════════════════
+function updateResultsPage() {
+  const name = document.getElementById('cand-name').value;
+  document.getElementById('res-cand-name').textContent = name;
+  const g = getGlobalScore();
+  document.getElementById('res-entretien-score').textContent = g || '—';
+  document.getElementById('res-test-score').textContent = testFinished ? `${qcmScore}/4` : '—';
+  if (g) document.getElementById('res-global-verdict').textContent = parseFloat(g) >= 4.2 ? '✓' : parseFloat(g) >= 3.3 ? '~' : '✗';
+  if (testFinished) {
+    const sc = document.getElementById('situations-content');
+    sc.innerHTML = '';
+    const sits = [
+      { id:'tq2', label:'Présentation Dolph Stats en 2 phrases' },
+      { id:'tq4', label:'Pitch 30 secondes ONG' },
+      { id:'tq5', label:'Objection : prestataire existant' },
+      { id:'tq7', label:'Analyse après 15 visites sans contrat' },
+    ];
+    sits.forEach(s => {
+      const ans = situationAnswers[s.id] || 'Aucune réponse';
+      sc.innerHTML += `<div class="card" style="margin-bottom:12px;"><div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:8px;">${s.label}</div><div style="font-size:13px;color:var(--text);line-height:1.7;padding:12px;background:var(--bg);border-radius:6px;border-left:3px solid var(--gold)">${ans}</div></div>`;
+    });
+  }
+  if (g) {
+    const gn = parseFloat(g);
+    const tpct = testFinished ? Math.round((qcmScore/4)*100) : null;
+    let rec = '';
+    if (gn >= 4.2 && (!tpct || tpct >= 75)) rec = `<div style="background:#e8f5ee;border:1px solid #2d7a4f;border-radius:12px;padding:24px;"><h4 style="color:#1e8449;font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px;">✓ Profil validé — Lancer la mission</h4><p style="font-size:14px;line-height:1.7;">Entretien solide (${gn}/5) et connaissances maîtrisées. Procédez à la signature de la lettre de mission prestataire avec les objectifs à 3 mois.</p></div>`;
+    else if (gn >= 3.3) rec = `<div style="background:#fef3e2;border:1px solid #e67e22;border-radius:12px;padding:24px;"><h4 style="color:#d4780a;font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px;">~ Profil acceptable — Mission avec accompagnement</h4><p style="font-size:14px;line-height:1.7;">Entretien correct (${gn}/5). Prévoir 1 semaine de formation pitch + objections avant le terrain. Bilan à 6 semaines obligatoire.</p></div>`;
+    else rec = `<div style="background:#fdf0ee;border:1px solid #e74c3c;border-radius:12px;padding:24px;"><h4 style="color:#c0392b;font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px;">✗ Profil insuffisant — Ne pas engager pour ce rôle</h4><p style="font-size:14px;line-height:1.7;">Le profil ne correspond pas aux exigences commerciales terrain. Communiquer le résultat avec clarté et bienveillance. Il reste un bon enquêteur.</p></div>`;
+    document.getElementById('final-recommandation').innerHTML = rec;
+  }
+}
+
+// ═══════════════════════
+// AI
+// ═══════════════════════
 async function runAIAnalysis() {
   const btn = document.getElementById('ai-btn');
   const output = document.getElementById('ai-output');
-
   const rated = Object.keys(questions).filter(k => ratings[k]);
-  if (rated.length < 8) {
-    output.textContent = "Veuillez évaluer au moins 8 questions avant de lancer l'analyse.";
-    output.classList.add('visible');
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = '✦ Analyse en cours...';
-  output.textContent = '';
-  output.classList.add('visible');
-
-  const notesData = rated.map(q => {
-    const notes = document.getElementById(`notes-${q}`)?.value;
-    return notes ? `Q${q}: ${notes}` : null;
-  }).filter(Boolean).join('\n');
-
-  const positifList = signals.positive.join(', ') || 'Aucun';
-  const negatifList = signals.negative.join(', ') || 'Aucun';
-  const global = getGlobalScore();
-
-  const prompt = `Tu es un expert en recrutement commercial pour cabinets de conseil en Afrique de l'Ouest, avec 30 ans d'expérience. Tu viens d'analyser les données d'un entretien pour le poste d'Agent de développement commercial freelance au sein de Dolph Stats Consulting, un cabinet de data & études de marché basé à Dakar.
-
-Données de l'entretien :
-- Candidat : Malang Faty
-- Score global : ${global}/5
-- Signaux positifs identifiés : ${positifList}
-- Signaux d'alerte identifiés : ${negatifList}
-- Notes d'entretien :
-${notesData}
-
-Rédige une analyse de recrutement professionnelle en 4 parties :
-1. PROFIL SYNTHÉTIQUE (3-4 phrases sur qui est ce candidat commercialement)
-2. POINTS FORTS (les 2-3 atouts les plus solides pour ce rôle terrain)
-3. RISQUES ET ANGLES MORTS (ce qui pourrait faire échouer la mission)
-4. RECOMMANDATION FINALE (claire, actionnable, avec les conditions concrètes si tu recommandes de l'engager)
-
-Ton ton est direct, lucide, sans complaisance. Tu sers les intérêts du cabinet, pas les émotions du recruteur. Maximum 350 mots.`;
-
+  if (rated.length < 8) { output.textContent = "Évaluez au moins 8 questions avant de lancer l'analyse."; output.classList.add('visible'); return; }
+  btn.disabled = true; btn.textContent = '✦ Analyse en cours...';
+  output.textContent = ''; output.classList.add('visible');
+  const notes = rated.map(q => { const n = document.getElementById(`notes-${q}`)?.value; return n ? `${q}: ${n}` : null; }).filter(Boolean).join('\n');
+  const prompt = `Tu es expert en recrutement commercial pour cabinets de conseil en Afrique de l'Ouest, 30 ans d'expérience. Entretien pour Agent de développement commercial freelance, Dolph Stats Consulting, Dakar.\n\nScore global : ${getGlobalScore()}/5\nSignaux positifs : ${signals.positive.join(', ')||'Aucun'}\nSignaux d'alerte : ${signals.negative.join(', ')||'Aucun'}\nNotes : ${notes}\n\nRédige une analyse en 4 parties : 1) PROFIL SYNTHÉTIQUE 2) POINTS FORTS 3) RISQUES 4) RECOMMANDATION FINALE. Direct, lucide, 350 mots max.`;
   try {
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 1000,
-        messages: [{ role: "user", content: prompt }]
-      })
-    });
-
-    const data = await response.json();
-    const text = data.content?.find(b => b.type === 'text')?.text || "Erreur lors de la génération.";
-
-    // Stream effect
-    output.textContent = '';
-    let i = 0;
-    const interval = setInterval(() => {
-      if (i < text.length) {
-        output.textContent += text[i];
-        i += 3;
-      } else {
-        output.textContent = text;
-        clearInterval(interval);
-      }
-    }, 10);
-
-  } catch (e) {
-    output.textContent = "Erreur de connexion à l'API. Vérifiez votre connexion internet.";
-  }
-
-  btn.disabled = false;
-  btn.innerHTML = '<span>✦</span> Régénérer l\'analyse';
+    const r = await fetch("https://api.anthropic.com/v1/messages", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ model:"claude-sonnet-4-6", max_tokens:1000, messages:[{role:"user",content:prompt}] }) });
+    const d = await r.json();
+    const text = d.content?.find(b=>b.type==='text')?.text || "Erreur.";
+    output.textContent = ''; let i = 0;
+    const iv = setInterval(() => { if (i < text.length) { output.textContent += text[i]; i += 3; } else { output.textContent = text; clearInterval(iv); } }, 10);
+  } catch(e) { output.textContent = "Erreur de connexion."; }
+  btn.disabled = false; btn.innerHTML = '<span>✦</span> Régénérer l\'analyse';
 }
 
-// =====================
+async function runFinalAnalysis() {
+  const btn = document.querySelector('#page-resultats .ai-btn');
+  const output = document.getElementById('final-ai-output');
+  btn.disabled = true; btn.textContent = '✦ Analyse en cours...';
+  output.textContent = ''; output.classList.add('visible');
+  const notes = Object.keys(questions).filter(k=>ratings[k]).map(q => { const n = document.getElementById(`notes-${q}`)?.value; return n ? `${q}: ${n}` : null; }).filter(Boolean).join('\n');
+  const sits = `Présentation cabinet: ${situationAnswers.tq2||'—'}\nPitch 30s ONG: ${situationAnswers.tq4||'—'}\nObjection prestataire: ${situationAnswers.tq5||'—'}\nAnalyse 15 visites: ${situationAnswers.tq7||'—'}`;
+  const prompt = `Expert recrutement commercial Afrique de l'Ouest. Analyse complète d'un candidat au poste d'Agent commercial freelance pour Dolph Stats Consulting.\n\nEntretien : ${getGlobalScore()||'—'}/5\nTest QCM : ${qcmScore}/4\nNotes entretien : ${notes}\nMises en situation :\n${sits}\n\nSynthèse finale en 4 parties : 1) PROFIL GLOBAL 2) CE QUI RASSURE 3) CE QUI INQUIÈTE 4) DÉCISION RECOMMANDÉE avec conditions. 400 mots max. Direct et actionnable.`;
+  try {
+    const r = await fetch("https://api.anthropic.com/v1/messages", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ model:"claude-sonnet-4-6", max_tokens:1000, messages:[{role:"user",content:prompt}] }) });
+    const d = await r.json();
+    const text = d.content?.find(b=>b.type==='text')?.text || "Erreur.";
+    output.textContent = ''; let i = 0;
+    const iv = setInterval(() => { if (i < text.length) { output.textContent += text[i]; i += 3; } else { output.textContent = text; clearInterval(iv); } }, 10);
+  } catch(e) { output.textContent = "Erreur de connexion."; }
+  btn.disabled = false; btn.innerHTML = '<span>✦</span> Régénérer l\'analyse';
+}
+
+// ═══════════════════════
 // EXPORT
-// =====================
+// ═══════════════════════
 function exportNotes() {
   const name = document.getElementById('cand-name').value;
-  const date = document.getElementById('cand-date').value;
-  const global = getGlobalScore() || '—';
-
-  let text = `ENTRETIEN — ${name} | ${date}\nScore global : ${global}/5\n\n`;
-  text += `SIGNAUX POSITIFS :\n${signals.positive.map(s => '+ ' + s).join('\n') || 'Aucun'}\n\n`;
-  text += `SIGNAUX D'ALERTE :\n${signals.negative.map(s => '- ' + s).join('\n') || 'Aucun'}\n\n`;
-  text += `NOTES PAR QUESTION :\n`;
-  Object.keys(questions).forEach(q => {
-    const note = document.getElementById(`notes-${q}`)?.value;
-    const rating = ratings[q];
-    if (note || rating) {
-      text += `\n[${q.toUpperCase()}] Note: ${rating || '—'}/5\n${note || ''}\n`;
-    }
-  });
-
-  const aiText = document.getElementById('ai-output')?.textContent;
-  if (aiText && aiText.length > 20) {
-    text += `\nANALYSE IA :\n${aiText}`;
-  }
-
-  navigator.clipboard.writeText(text).then(() => {
-    alert('Résumé copié dans le presse-papier !');
-  });
+  let text = `ENTRETIEN — ${name}\nScore : ${getGlobalScore()||'—'}/5\n\n`;
+  text += `SIGNAUX +\n${signals.positive.map(s=>'+ '+s).join('\n')||'Aucun'}\n\nSIGNAUX -\n${signals.negative.map(s=>'- '+s).join('\n')||'Aucun'}\n\nNOTES :\n`;
+  Object.keys(questions).forEach(q => { const n = document.getElementById(`notes-${q}`)?.value; if(n) text += `[${q}] ${n}\n`; });
+  navigator.clipboard.writeText(text).then(()=>alert('Copié !'));
 }
 
-function resetAll() {
-  if (!confirm('Réinitialiser tout l\'entretien ? Cette action est irréversible.')) return;
-  Object.keys(ratings).forEach(k => delete ratings[k]);
-  signals.positive.length = 0;
-  signals.negative.length = 0;
-  document.querySelectorAll('.star').forEach(s => s.className = 'star');
-  document.querySelectorAll('.notes-area').forEach(t => t.value = '');
-  document.querySelectorAll('.signal-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('global-score').textContent = '—';
-  document.getElementById('header-verdict').style.cssText = 'background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);padding:8px 18px;border-radius:20px;font-size:13px;';
-  document.getElementById('header-verdict').textContent = 'En cours...';
-  document.getElementById('final-verdict').innerHTML = '<h4 style="color:var(--muted)">Complétez l\'entretien pour voir le verdict</h4><p style="color:var(--muted)">Évaluez au moins 10 questions pour obtenir une recommandation.</p>';
-  document.getElementById('final-verdict').style.cssText = 'background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:24px 28px;text-align:center;';
-  document.getElementById('ai-output').textContent = '';
-  document.getElementById('ai-output').classList.remove('visible');
-  [1,2,3,4].forEach(b => document.getElementById(`bloc${b}-score`).textContent = '—');
-  updateProgress();
-  updateSignalsSummary();
+function exportFull() {
+  const name = document.getElementById('cand-name').value;
+  let text = `RAPPORT COMPLET — ${name}\n${'='.repeat(40)}\n\nENTRETIEN : ${getGlobalScore()||'—'}/5\nTEST QCM : ${qcmScore}/4\n\n`;
+  text += `SIGNAUX +\n${signals.positive.map(s=>'+ '+s).join('\n')||'Aucun'}\n\nSIGNAUX -\n${signals.negative.map(s=>'- '+s).join('\n')||'Aucun'}\n\n`;
+  text += `MISES EN SITUATION :\nPitch ONG : ${situationAnswers.tq4||'—'}\nObjection : ${situationAnswers.tq5||'—'}\nAnalyse 15 visites : ${situationAnswers.tq7||'—'}`;
+  navigator.clipboard.writeText(text).then(()=>alert('Rapport copié !'));
 }
 
-// Set today's date
+// Init
 document.getElementById('cand-date').valueAsDate = new Date();
 </script>
 </body>
